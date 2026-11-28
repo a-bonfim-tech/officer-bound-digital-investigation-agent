@@ -43,6 +43,9 @@ func (s *ReservationStore) Reserve(request RequestID, caseID CaseID, digest Dige
 func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state ReplayState) *ValidationError {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if !s.Available {
+		return validationFailure(ErrorStorageFailure, "replay store unavailable")
+	}
 	records := s.replay[caseID]
 	record, ok := records[request]
 	if !ok {
@@ -112,12 +115,29 @@ type Engine struct {
 
 func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	now := canonicalTime(e.Clock.Now())
+	// reserved is true only after this execution reserved the request_id; only
+	// the reserving execution may transition that replay record. invoked is
+	// true once the connector has been called; after that point no outcome may
+	// be recorded as DENIED, because DENIED implies zero connector calls (I-03).
+	reserved, invoked := false, false
+	failed := func(code ErrorCode, detail string) FlowOutcome {
+		return FlowOutcome{Decision: PolicyDeny, Error: validationFailure(code, detail), Audit: []AuditEvent{denialAudit(in, now, code)}}
+	}
 	deny := func(code ErrorCode, detail string) FlowOutcome {
-		f := validationFailure(code, detail)
-		if e.Store != nil && in.Grant != nil {
-			_ = e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayDenied)
+		if reserved && !invoked {
+			if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayDenied); t != nil {
+				return failed(t.Code, "replay state transition to DENIED failed")
+			}
 		}
-		return FlowOutcome{Decision: PolicyDeny, Error: f, Audit: []AuditEvent{denialAudit(in, now, code)}}
+		return failed(code, detail)
+	}
+	// afterInvocation records a terminal post-call state. A failed transition
+	// fails closed (I-11): no result, no evidence, no ALLOW (I-12).
+	afterInvocation := func(state ReplayState, code ErrorCode, detail string) FlowOutcome {
+		if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, state); t != nil {
+			return failed(t.Code, "replay state transition failed after connector invocation")
+		}
+		return failed(code, detail)
 	}
 	if e.Store == nil {
 		return deny(ErrorStorageFailure, "store absent")
@@ -133,6 +153,13 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 			return deny(f.Code, f.Detail)
 		}
 	}
+	// Caller-supplied identifiers for the decision, evidence and audit records
+	// are rejected before reservation and evaluation, never after a connector call.
+	for _, f := range []*ValidationError{ValidateDecisionID(in.DecisionID), ValidateEvidenceID(in.EvidenceID), ValidateAuditEventID(in.AuditEventID)} {
+		if f != nil {
+			return deny(f.Code, f.Detail)
+		}
+	}
 	digest, _, f := IntegrityDigest(&in.Context, ObjectTypeAuthorizationContext)
 	if f != nil {
 		return deny(f.Code, f.Detail)
@@ -140,6 +167,7 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if f := e.Store.Reserve(in.Context.RequestID, in.Context.CaseID, digest, now); f != nil {
 		return deny(f.Code, f.Detail)
 	}
+	reserved = true
 	grant := in.Grant
 	delegation := in.Delegation
 	if grant.State == GrantRevoked {
@@ -177,7 +205,7 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if !containsConnector(delegation.PermittedConnectors, in.Context.ConnectorID) || in.Capability.ConnectorID != in.Context.ConnectorID {
 		return deny(ErrorConnectorNotAllowed, "connector not allowed")
 	}
-	if in.Request.RequestID != in.Context.RequestID || in.Request.ConnectorID != in.Context.ConnectorID || in.Request.CanonicalInputHash != digest {
+	if in.Request.RequestID != in.Context.RequestID || in.Request.ConnectorID != in.Context.ConnectorID || in.Request.CanonicalInputHash != digest || in.Request.DecisionID != in.DecisionID {
 		return deny(ErrorValidation, "request binding mismatch")
 	}
 	if in.PolicyVersion != "1" {
@@ -191,26 +219,33 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if f := ValidateGovernedObject(&policy); f != nil {
 		return deny(f.Code, f.Detail)
 	}
-	_ = e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayConnectorInvoked)
+	// The connector is reachable only if the replay record of this execution
+	// moved to CONNECTOR_INVOKED; any store failure here fails closed (I-01, I-11).
+	if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayConnectorInvoked); t != nil {
+		return deny(t.Code, "replay state transition to CONNECTOR_INVOKED failed")
+	}
+	invoked = true
 	result := in.Connector.Invoke(in.Request)
 	if f := ValidateGovernedObject(&result); f != nil || result.RequestID != in.Request.RequestID || result.ConnectorID != in.Request.ConnectorID || result.OperationID != in.Request.OperationID {
-		_ = e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayResultRejected)
-		return deny(ErrorMalformedConnectorResult, "result rejected")
+		return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "result rejected")
 	}
 	for _, value := range result.ResultData {
 		lower := strings.ToLower(string(value))
 		if strings.Contains(lower, "authorize") || strings.Contains(lower, "officer_id") || strings.Contains(lower, "case_id") || strings.Contains(lower, "expand scope") {
-			_ = e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayResultRejected)
-			return deny(ErrorMalformedConnectorResult, "authority-like connector result")
+			return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "authority-like connector result")
 		}
 	}
 	resultDigest := digestStrings(result.ResultData)
 	provenance := digestStrings([]NonEmptyASCII{NonEmptyASCII(policy.DecisionID), NonEmptyASCII(in.Request.OperationID)})
 	evidence := EvidenceEnvelope{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeEvidenceEnvelope, EvidenceID: in.EvidenceID, OfficerID: in.Context.OfficerID, CaseID: in.Context.CaseID, AuthorizationGrantID: grant.AuthorizationGrantID, DelegationID: delegation.DelegationID, RequestID: in.Context.RequestID, PolicyDecisionID: policy.DecisionID, ConnectorID: in.Context.ConnectorID, OperationID: in.Request.OperationID, ResultDigest: resultDigest, CreatedAt: now, ProvenanceDigest: provenance}
 	if f := ValidateGovernedObject(&evidence); f != nil {
-		return deny(f.Code, f.Detail)
+		// The connector already ran, so the outcome is recorded as
+		// INDETERMINATE_OUTCOME rather than DENIED; no evidence is returned.
+		return afterInvocation(ReplayIndeterminateOutcome, f.Code, f.Detail)
 	}
-	_ = e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayCompleted)
+	if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayCompleted); t != nil {
+		return failed(t.Code, "replay state transition to COMPLETED failed")
+	}
 	return FlowOutcome{Decision: PolicyAllow, Policy: &policy, Result: &result, Evidence: &evidence, Audit: successAudits(in, now)}
 }
 
