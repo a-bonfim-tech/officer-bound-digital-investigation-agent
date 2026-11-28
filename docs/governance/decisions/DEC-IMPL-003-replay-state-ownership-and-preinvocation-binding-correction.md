@@ -4,23 +4,27 @@
 |---|---|
 | Decision ID | `DEC-IMPL-003` |
 | Decision Type | `BOUNDED_IMPLEMENTATION_CORRECTIVE_CHANGE` |
-| Decision Revision | `R0` |
-| Status | `Proposed — awaiting Accountable Human ratification` |
+| Decision Revision | `R1` |
+| Status | `Effective` |
 | Proposal Date | `2026-11-28` |
+| Ratification Date | `2026-11-28` |
 | Accountable Human | André Luiz Vieira Bonfim |
 | Pre-Change Reference HEAD | `ee97ad3fe2f0b6931f731de3f4a113068c6f0c27` |
 | Scope | `ADR_0001_BOUNDED_SYNTHETIC_REFERENCE_SLICE` |
 | Authority relied on | `DEC-IMPL-001` authorized source scope (replay lifecycle, authorization evaluator, exact ALLOW gate, connector-result validation) |
 
-## Proposed Disposition
+## Human Disposition
 
-This record proposes corrective implementation changes that bring the reference engine into conformance with the retained security data contracts (`OBDIA-CONTRACT-RS-001` version `2.0.0`). It does not change any contract, invariant, ADR, toolchain profile or authorization boundary, and it does not expand `DEC-IMPL-001`. Per `IMP-REQ-205`, the change takes effect only after the Accountable Human ratifies this record by changing its status to `Effective`.
+André Luiz Vieira Bonfim, acting as Accountable Human, ratified this record on 2026-11-28 (R1), including the implementation choice below. The R0 text proposed corrective implementation changes that bring the reference engine into conformance with the retained security data contracts (`OBDIA-CONTRACT-RS-001` version `2.0.0`). They do not change any contract, invariant, ADR, toolchain profile or authorization boundary, and they do not expand `DEC-IMPL-001`. Ratification satisfies `IMP-REQ-205`. The open findings O1–O4 are not decided by this record.
 
 ```text
 decision_id=DEC-IMPL-003
 decision_type=BOUNDED_IMPLEMENTATION_CORRECTIVE_CHANGE
-decision_revision=R0
-status=PROPOSED
+decision_revision=R1
+status=Effective
+DEC_IMPL_003_HUMAN_DISPOSITION=RATIFIED
+ratification_date=2026-11-28
+open_findings_O1_to_O4_decided=false
 proposal_date=2026-11-28
 accountable_human=André Luiz Vieira Bonfim
 pre_change_reference_head=ee97ad3fe2f0b6931f731de3f4a113068c6f0c27
