@@ -100,7 +100,7 @@ cd officer-bound-digital-investigation-agent
 go run ./cmd/verify all
 ```
 
-`cmd/verify` uses the Go toolchain from one absolute `GOROOT` and runs formatting verification, `go vet` and the deterministic test suite with module/network resolution disabled for the verification phase.
+`cmd/verify` uses the Go toolchain from one absolute `GOROOT` and runs formatting verification, `go vet` and the deterministic test suite with module/network resolution disabled for the verification phase. Any `gofmt -d` output counts as a formatting failure ([`DEC-IMPL-004`](docs/governance/decisions/DEC-IMPL-004-verifier-formatting-check-correction-and-tests.md)). `cmd/verify` does not verify the retained evidence files.
 
 For the complete CI security-control path, see [`.github/workflows/bounded-reference-slice.yml`](.github/workflows/bounded-reference-slice.yml).
 
