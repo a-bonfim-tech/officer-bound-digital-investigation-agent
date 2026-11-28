@@ -48,7 +48,7 @@ Each defect was reproduced by a probe test before the change. The regression tes
 
 Two further tests guard behaviour that was already correct and must stay so: `TestRejectedResultIsNeverRecordedAsDenied` and `TestConcurrentSameRequestExecutesAtMostOnce` (32 concurrent executions of one `request_id` produce exactly one connector call).
 
-## Implementation Choice Requiring Ratification
+## Implementation Choice (ratified in R1)
 
 When evidence-envelope validation fails after a connector call, the record moves to `INDETERMINATE_OUTCOME`. The contract defines the closed replay states but does not name the state for this case. With D3 corrected, the path is no longer reachable through invalid caller identifiers; it remains as defence in depth.
 
