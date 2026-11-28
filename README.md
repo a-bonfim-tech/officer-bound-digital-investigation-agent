@@ -86,7 +86,7 @@ The retained bounded evidence records:
 | Third-party test dependencies | 0 |
 | GitHub Actions CI | PASS on the validated implementation tree |
 
-Canonical evidence is retained in [`docs/evidence/reference-slice/evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json).
+Canonical evidence is retained in [`docs/evidence/reference-slice/evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json). The table describes the evidence subject commit `72bf0dbe` recorded in that manifest. Later commits are validated by the `bounded-reference-slice` workflow on each push and pull request; that retained evidence is not regenerated retroactively.
 
 The supplemental Codex Security Deep Security Scan is **not** represented as PASS or no-findings evidence: its final attempt did not complete because of an external usage-limit condition and produced no canonical `report.md`.
 
@@ -152,6 +152,15 @@ Start with:
 - [`docs/governance/decisions/`](docs/governance/decisions/)
 - [`docs/architecture/reference-slice/SYNTHETIC_OFFICER_BOUND_REFERENCE_SLICE_THREAT_MODEL_APPLICABILITY_REVIEW.md`](docs/architecture/reference-slice/SYNTHETIC_OFFICER_BOUND_REFERENCE_SLICE_THREAT_MODEL_APPLICABILITY_REVIEW.md)
 - [`docs/evidence/reference-slice/evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json)
+
+## Known open findings
+
+[`DEC-IMPL-003`](docs/governance/decisions/DEC-IMPL-003-replay-state-ownership-and-preinvocation-binding-correction.md) records the correction of four replay-state and binding defects found after v0.1.0 and lists four findings that need a separate decision:
+
+- the four success audit events share one `audit_event_id`;
+- after a connector call, a rejected result is reported as `DENY` although one connector call occurred;
+- the case-scoped replay record is updated in place rather than append-only;
+- result and provenance digests are not domain-separated.
 
 ## Responsible use
 
