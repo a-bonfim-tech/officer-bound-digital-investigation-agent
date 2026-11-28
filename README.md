@@ -88,6 +88,11 @@ The retained bounded evidence records:
 
 Canonical evidence is retained in [`docs/evidence/reference-slice/evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json). The table describes the evidence subject commit `72bf0dbe` recorded in that manifest. Later commits are validated by the `bounded-reference-slice` workflow on each push and pull request; that retained evidence is not regenerated retroactively.
 
+| Evidence record | Subject commit | Source |
+|---|---|---|
+| [`evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json) | `72bf0dbe` (v0.1.0 validation) | retained manifest, historical |
+| [`ci-run-evidence-578b4a12ef4a.json`](docs/evidence/reference-slice/ci-run-evidence-578b4a12ef4a.json) | `578b4a12` (DEC-IMPL-003 merge) | derived from CI run 46092824500 job log; runner files not retained |
+
 The supplemental Codex Security Deep Security Scan is **not** represented as PASS or no-findings evidence: its final attempt did not complete because of an external usage-limit condition and produced no canonical `report.md`.
 
 ## 60-second local verification
@@ -100,7 +105,7 @@ cd officer-bound-digital-investigation-agent
 go run ./cmd/verify all
 ```
 
-`cmd/verify` uses the Go toolchain from one absolute `GOROOT` and runs formatting verification, `go vet` and the deterministic test suite with module/network resolution disabled for the verification phase.
+`cmd/verify` uses the Go toolchain from one absolute `GOROOT` and runs formatting verification, `go vet` and the deterministic test suite with module/network resolution disabled for the verification phase. `cmd/verify` does not verify the retained evidence files.
 
 For the complete CI security-control path, see [`.github/workflows/bounded-reference-slice.yml`](.github/workflows/bounded-reference-slice.yml).
 
@@ -161,6 +166,10 @@ Start with:
 - after a connector call, a rejected result is reported as `DENY` although one connector call occurred;
 - the case-scoped replay record is updated in place rather than append-only;
 - result and provenance digests are not domain-separated.
+
+A fifth finding concerns time evaluation: grant and delegation validity is decided on a second clock reading rather than on `evaluated_at`. With the shipped `FixedClock` both readings are equal; with a non-constant injected clock the outcome can differ from the contract's validity rule.
+
+Each finding has a separate decision proposal with alternatives, acceptance criteria and required tests in [`docs/governance/decisions/proposals/`](docs/governance/decisions/proposals/). None is implemented until the Accountable Human ratifies a decision.
 
 ## Responsible use
 
