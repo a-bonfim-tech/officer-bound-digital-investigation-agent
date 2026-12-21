@@ -132,6 +132,8 @@ type FlowOutcome struct {
 type Engine struct {
 	Clock Clock
 	Store *ReservationStore
+
+	auditIDs *AuditIDProducer
 }
 
 func (e *Engine) Execute(in FlowInput) FlowOutcome {
