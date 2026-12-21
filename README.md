@@ -158,18 +158,63 @@ Start with:
 - [`docs/architecture/reference-slice/SYNTHETIC_OFFICER_BOUND_REFERENCE_SLICE_THREAT_MODEL_APPLICABILITY_REVIEW.md`](docs/architecture/reference-slice/SYNTHETIC_OFFICER_BOUND_REFERENCE_SLICE_THREAT_MODEL_APPLICABILITY_REVIEW.md)
 - [`docs/evidence/reference-slice/evidence-manifest.json`](docs/evidence/reference-slice/evidence-manifest.json)
 
-## Known open findings
+## Security findings and governance status
 
-[`DEC-IMPL-003`](docs/governance/decisions/DEC-IMPL-003-replay-state-ownership-and-preinvocation-binding-correction.md) records the correction of four replay-state and binding defects found after v0.1.0 and lists four findings that need a separate decision:
+The findings recorded in DEC-IMPL-003 and the subsequent
+implementation review remain part of the project's
+historical security record.
 
-- the four success audit events share one `audit_event_id`;
-- after a connector call, a rejected result is reported as `DENY` although one connector call occurred;
-- the case-scoped replay record is updated in place rather than append-only;
-- result and provenance digests are not domain-separated.
+Their current dispositions are tracked through separate
+Accountable Human decisions.
 
-A fifth finding concerns time evaluation: grant and delegation validity is decided on a second clock reading rather than on `evaluated_at`. With the shipped `FixedClock` both readings are equal; with a non-constant injected clock the outcome can differ from the contract's validity rule.
+| Finding | Governance disposition | Implementation status |
+|---|---|---|
+| X1 — Single-instant time evaluation | DEC-IMPL-004 | Integrated |
+| O3.1 — Replay state transition enforcement | DEC-IMPL-005 R2 | Integrated |
+| O1 — Distinct audit event identifiers | DEC-IMPL-006, Alternative B2 | Candidate implementation locally validated |
+| O2 — Outcome after connector invocation | PROP-O2 | Pending |
+| O3.2 — Append-only replay lifecycle | PROP-O3 | Pending |
+| O4 — Domain-separated result and provenance digests | PROP-O4 | Pending |
 
-Each finding has a separate decision proposal with alternatives, acceptance criteria and required tests in [`docs/governance/decisions/proposals/`](docs/governance/decisions/proposals/). None is implemented until the Accountable Human ratifies a decision.
+### PROP-O1 candidate implementation
+
+The candidate implementation introduces:
+
+- Producer-controlled audit identifier generation using
+  cryptographically secure 128-bit random values.
+- Atomic identifier reservation within a shared
+  in-memory uniqueness domain.
+- Explicit collision handling and bounded retries.
+- Reservation of required identifiers before connector invocation.
+- Fail-closed handling of identifier generation and reservation failures.
+- Validation of rejection audit objects before emission.
+- Preservation of existing caller identifier validation.
+
+Local synthetic verification recorded 28 passing permanent
+PROP-O1 tests, successful regression checks and successful
+race detection.
+
+These results describe the locally validated candidate
+implementation. They do not establish official CI acceptance,
+main-branch integration or production readiness.
+
+### Audit identifier limitations
+
+- Absolute uniqueness across independent processes is not established.
+- In-memory reservations do not survive process restarts.
+- Registry memory consumption grows as identifiers are reserved.
+- Reserved but unused identifiers remain unavailable for reuse.
+- Non-attributable rejection contexts may produce no structured audit.
+- Initial audit failures may mask other simultaneous rejection codes.
+- Independently generated identifiers may coincide with valid caller IDs.
+- Returned audit objects are not guaranteed to be tamper-proof
+  after delivery.
+
+See [DEC-IMPL-006](docs/governance/decisions/DEC-IMPL-006-distinct-audit-event-identifiers.md)
+and [Issue #59](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59).
+
+Production deployment, definitive residual risk acceptance
+and merge authorization remain separate governance decisions.
 
 ## Responsible use
 

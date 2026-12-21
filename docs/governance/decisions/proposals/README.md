@@ -4,7 +4,7 @@ Proposals in this folder are **not effective**. They analyse open findings and o
 
 | Proposal | Finding | Contract area | Status |
 |---|---|---|---|
-| [PROP-O1](PROP-O1-distinct-audit-event-identifiers.md) | Success audit events share one `audit_event_id` | Identifier uniqueness | Proposed |
+| [PROP-O1](PROP-O1-distinct-audit-event-identifiers.md) | Success audit events share one `audit_event_id` | Identifier uniqueness | B2 ratified under DEC-IMPL-006; local implementation validated; integration pending |
 | [PROP-O2](PROP-O2-outcome-after-connector-invocation.md) | `DENY` reported after one connector call | I-03, error contract | Proposed |
 | [PROP-O3](PROP-O3-append-only-replay-lifecycle.md) | Replay record updated in place | Storage and persistence | Proposed |
 | [PROP-O4](PROP-O4-domain-separated-result-and-provenance-digests.md) | Result/provenance digests not domain-separated | Canonicalization and integrity | Proposed |
