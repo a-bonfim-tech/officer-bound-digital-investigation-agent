@@ -57,9 +57,6 @@ func isPermittedReplayTransition(from, to ReplayState) bool {
 func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state ReplayState) *ValidationError {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.failStoreOnConnectorTransition && state == ReplayConnectorInvoked {
-		s.Available = false
-	}
 	if !s.Available {
 		return validationFailure(ErrorStorageFailure, "replay store unavailable")
 	}
@@ -70,6 +67,10 @@ func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state Re
 	}
 	if !isPermittedReplayTransition(record.State, state) {
 		return validationFailure(ErrorInternalInvariantFailure, "prohibited replay transition")
+	}
+	if s.failStoreOnConnectorTransition && state == ReplayConnectorInvoked {
+		s.Available = false
+		return validationFailure(ErrorStorageFailure, "replay store unavailable")
 	}
 	if s.failConnectorTransition && state == ReplayConnectorInvoked {
 		return validationFailure(ErrorStorageFailure, "simulated transition failure")
