@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "CI_RUN_LOG_DERIVED_EVIDENCE_RECORD",
+  "evidence_classification": "BOUNDED_NON_PRODUCTION_TECHNICAL_EVIDENCE",
+  "relationship_to_retained_manifest": "SUPPLEMENT_NOT_REPLACEMENT",
+  "retained_manifest": "docs/evidence/reference-slice/evidence-manifest.json",
+  "retained_manifest_subject_commit": "72bf0dbe6686b22e65df9186ca0c68b11ed5033b",
+  "evidence_subject_commit": "461cc71541edb69ffb1676334c716c8a9a1590cf",
+  "evidence_subject_description": "Synthetic merge revision of PR #58, not main",
+  "workflow_file": ".github/workflows/bounded-reference-slice.yml",
+  "ci_run": {
+    "workflow": "bounded-reference-slice",
+    "run_id": 50852309915,
+    "job_id": 156952313414,
+    "event": "pull_request",
+    "pull_request": 58,
+    "head_sha": "bc1d3eda03d163361b462545e69a67c018bcac3e",
+    "base_sha": "484d345499152f34bf0207f4a0242d20acdc2f15",
+    "checkout_sha": "461cc71541edb69ffb1676334c716c8a9a1590cf",
+    "conclusion": "success",
+    "url": "https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50852309915"
+  },
+  "steps": [
+    {
+      "step": "Checkout exact event revision",
+      "conclusion": "success"
+    },
+    {
+      "step": "Bootstrap exact Go toolchain and frozen tools",
+      "conclusion": "success"
+    },
+    {
+      "step": "Verify identities and refresh vulnerability evidence",
+      "conclusion": "success"
+    },
+    {
+      "step": "Deterministic offline validation and security controls",
+      "conclusion": "success"
+    }
+  ],
+  "observations_from_job_log": {
+    "go_version_assertion": "go version go1.26.5 linux/amd64",
+    "govulncheck_result": "Your code is affected by 0 vulnerabilities.",
+    "govulncheck_additional_observation": "1 vulnerability in imported packages and 27 in required modules; vulnerable calls not identified.",
+    "fuzz_target": "FuzzStrictRawJSON",
+    "fuzz_execs_reported": 112421,
+    "fuzz_new_interesting": 102,
+    "fuzz_result": "PASS",
+    "trufflehog_verified_secrets": 0,
+    "trufflehog_unverified_secrets": 0,
+    "sbom_format_assertion": "CycloneDX:1.6",
+    "sbom_component_count_assertion": 0,
+    "evidence_file_sha256_printed_by_job": {
+      "gosec.json": "264a07f68796c2570689ec32d343905e9fcb33b7b697384becadbc1ed8be50a6",
+      "sbom.json": "341dc51ef41155c762fe18f97d0a79a88aaa70d818d07104b7cccb4f93ebb511",
+      "trufflehog.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "local_validation_reported": {
+    "decision": "DEC-IMPL-005 R2",
+    "red_commit": "b26b16f474b9aea543c4e41e7e109322ac7604b2",
+    "red_pass": 6,
+    "red_fail": 7,
+    "green_pass": 13,
+    "baseline_matrix_pass": 48,
+    "exploratory_pass": 8,
+    "all_eight_exit_codes": 0,
+    "red_log_sha256": "b96a8a2a7c376768338c4ee8801a4462b1beae2d45ed11f1ee90959bc4362863",
+    "green_log_sha256": "17ff3a47b1ac3be83563aa84d5d672065495d354a0dffbc5d447748008d0a5a6",
+    "unchanged_r2_test_sha256": "7888ae863a4b2a26f9e153cb423fdfc7526db3cfd81d145dcd3dc2a96738189d",
+    "engine_sha256": "ef59bcd570c831aab5d895852c31cd1ecd083b5217dbdfe719d6301411d0a472"
+  },
+  "job_log_retrieval": {
+    "retrieved_at": "2026-12-21",
+    "retrieved_via": "GitHub Actions job logs API via connector"
+  },
+  "limitations": [
+    "No retained workflow artifacts; report bytes and raw log digest not independently verified.",
+    "Local hashes reported by operator, not independently recomputed.",
+    "Race detector run locally, not in this CI workflow.",
+    "TruffleHog ran with verification disabled.",
+    "New evidence commit requires fresh CI.",
+    "No independent security assurance or production readiness established."
+  ]
+}
