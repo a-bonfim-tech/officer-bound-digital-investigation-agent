@@ -42,6 +42,17 @@ func (s *ReservationStore) Reserve(request RequestID, caseID CaseID, digest Dige
 	s.replay[caseID][request] = ReplayRecord{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeReplayRecord, CaseID: caseID, RequestID: request, CanonicalInputHash: digest, ReservedAt: at, State: ReplayReserved}
 	return nil
 }
+// isPermittedReplayTransition implements the closed relation in DEC-IMPL-005.
+func isPermittedReplayTransition(from, to ReplayState) bool {
+	switch from {
+	case ReplayReserved:
+		return to == ReplayDenied || to == ReplayConnectorInvoked
+	case ReplayConnectorInvoked:
+		return to == ReplayResultRejected || to == ReplayCompleted || to == ReplayIndeterminateOutcome
+	default:
+		return false
+	}
+}
 func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state ReplayState) *ValidationError {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -56,8 +67,8 @@ func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state Re
 	if !ok {
 		return validationFailure(ErrorStorageFailure, "case replay absent")
 	}
-	if record.State != ReplayReserved && record.State != ReplayConnectorInvoked {
-		return validationFailure(ErrorInternalInvariantFailure, "terminal replay state")
+	if !isPermittedReplayTransition(record.State, state) {
+		return validationFailure(ErrorInternalInvariantFailure, "prohibited replay transition")
 	}
 	if s.failConnectorTransition && state == ReplayConnectorInvoked {
 		return validationFailure(ErrorStorageFailure, "simulated transition failure")
