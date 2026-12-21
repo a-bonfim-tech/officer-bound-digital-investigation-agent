@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "CI_RUN_LOG_DERIVED_EVIDENCE_RECORD",
+  "evidence_classification": "BOUNDED_NON_PRODUCTION_TECHNICAL_EVIDENCE",
+  "relationship_to_retained_manifest": "SUPPLEMENT_NOT_REPLACEMENT",
+  "retained_manifest": "docs/evidence/reference-slice/evidence-manifest.json",
+  "retained_manifest_subject_commit": "72bf0dbe6686b22e65df9186ca0c68b11ed5033b",
+  "evidence_subject_commit": "014a95dcbf64ee5169e18543b46f366ff302ee22",
+  "evidence_subject_description": "Synthetic merge revision of PR #56, not a merge into main",
+  "workflow_file": ".github/workflows/bounded-reference-slice.yml",
+  "ci_run": {
+    "workflow": "bounded-reference-slice",
+    "run_id": 50841778219,
+    "job_id": 156915555432,
+    "event": "pull_request",
+    "pull_request": 56,
+    "head_sha": "b960f16c9279f8469816919e3d1071b99d0ca86c",
+    "base_sha": "24c792e8fc6e8e1bdf7e8bd04114ffe8ac3936ff",
+    "checkout_sha": "014a95dcbf64ee5169e18543b46f366ff302ee22",
+    "conclusion": "success",
+    "runner_image": "ubuntu-24.04",
+    "url": "https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50841778219"
+  },
+  "steps": [
+    {
+      "step": "Checkout exact event revision",
+      "conclusion": "success"
+    },
+    {
+      "step": "Bootstrap exact Go toolchain and frozen tools",
+      "conclusion": "success"
+    },
+    {
+      "step": "Verify identities and refresh vulnerability evidence",
+      "conclusion": "success"
+    },
+    {
+      "step": "Deterministic offline validation and security controls",
+      "conclusion": "success"
+    }
+  ],
+  "observations_from_job_log": {
+    "go_version_assertion": "go version go1.26.5 linux/amd64",
+    "govulncheck_version_assertion": "v1.6.0",
+    "govulncheck_result": "Your code is affected by 0 vulnerabilities.",
+    "govulncheck_additional_observation": "1 vulnerability in imported packages and 27 in required modules reported; vulnerable calls not identified by scanner.",
+    "fuzz_target": "FuzzStrictRawJSON",
+    "fuzz_duration_flag": "5s",
+    "fuzz_execs_reported": 64038,
+    "fuzz_result": "PASS",
+    "trufflehog_version": "3.96.0",
+    "trufflehog_verified_secrets": 0,
+    "trufflehog_unverified_secrets": 0,
+    "sbom_format_assertion": "CycloneDX:1.6",
+    "sbom_component_count_assertion": 0,
+    "evidence_file_sha256_printed_by_job": {
+      "gosec.json": "a291075837ee7209ce693dc6bd4e27db60ae42b0d068e45a2fe0c3ade5d9cec3",
+      "sbom.json": "88a80ac36c80ee8001ba7d752e3bb03f87c9ee72d9ae2377ec8cc9f405580cfb",
+      "trufflehog.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "job_log_retrieval": {
+    "retrieved_at": "2026-12-21",
+    "retrieved_via": "GitHub Actions job logs API via connector"
+  },
+  "limitations": [
+    "Artifact listing was empty; original report bytes were not independently retrieved or verified.",
+    "This is a manually assembled log-derived record, not a workflow-generated manifest. Raw log digest and workflow/go.mod digests were not independently calculated for this record.",
+    "Logs may expire. This record covers only the synthetic merge revision identified above, not subsequent commits or production readiness.",
+    "Adding this record changes the PR head and requires fresh CI validation."
+  ]
+}

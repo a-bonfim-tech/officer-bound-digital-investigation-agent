@@ -15,10 +15,12 @@ func (c FixedClock) Now() time.Time       { return c.Value }
 func canonicalTime(t time.Time) Timestamp { return Timestamp(t.UTC().Format(timestampLayout)) }
 
 type ReservationStore struct {
-	mu        sync.Mutex
-	global    map[RequestID]RequestReservationRecord
-	replay    map[CaseID]map[RequestID]ReplayRecord
-	Available bool
+	mu                             sync.Mutex
+	global                         map[RequestID]RequestReservationRecord
+	replay                         map[CaseID]map[RequestID]ReplayRecord
+	Available                      bool
+	failConnectorTransition        bool
+	failStoreOnConnectorTransition bool
 }
 
 func NewReservationStore() *ReservationStore {
@@ -43,6 +45,9 @@ func (s *ReservationStore) Reserve(request RequestID, caseID CaseID, digest Dige
 func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state ReplayState) *ValidationError {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if s.failStoreOnConnectorTransition && state == ReplayConnectorInvoked {
+		s.Available = false
+	}
 	if !s.Available {
 		return validationFailure(ErrorStorageFailure, "replay store unavailable")
 	}
@@ -53,6 +58,9 @@ func (s *ReservationStore) Transition(caseID CaseID, request RequestID, state Re
 	}
 	if record.State != ReplayReserved && record.State != ReplayConnectorInvoked {
 		return validationFailure(ErrorInternalInvariantFailure, "terminal replay state")
+	}
+	if s.failConnectorTransition && state == ReplayConnectorInvoked {
+		return validationFailure(ErrorStorageFailure, "simulated transition failure")
 	}
 	record.State = state
 	records[request] = record
@@ -179,7 +187,11 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if grant.State == GrantNotYetValid {
 		return deny(ErrorNotYetValidAuthorization, "not yet valid")
 	}
-	n := e.Clock.Now().UTC()
+	// Evaluate validity against the same canonical instant recorded in the context.
+	n, err := time.Parse(timestampLayout, string(now))
+	if err != nil {
+		return deny(ErrorInternalInvariantFailure, "invalid canonical clock instant")
+	}
 	nb, _ := time.Parse(timestampLayout, string(grant.NotBefore))
 	ex, _ := time.Parse(timestampLayout, string(grant.ExpiresAt))
 	dnb, _ := time.Parse(timestampLayout, string(delegation.NotBefore))
