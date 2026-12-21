@@ -42,6 +42,7 @@ func (s *ReservationStore) Reserve(request RequestID, caseID CaseID, digest Dige
 	s.replay[caseID][request] = ReplayRecord{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeReplayRecord, CaseID: caseID, RequestID: request, CanonicalInputHash: digest, ReservedAt: at, State: ReplayReserved}
 	return nil
 }
+
 // isPermittedReplayTransition implements the closed relation in DEC-IMPL-005.
 func isPermittedReplayTransition(from, to ReplayState) bool {
 	switch from {

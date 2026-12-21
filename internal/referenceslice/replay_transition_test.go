@@ -12,7 +12,7 @@ func TestReplayTransitionMatrix(t *testing.T) {
 	}
 	targets := append(append([]ReplayState{}, states...), ReplayState("UNKNOWN"), ReplayState(""))
 	allowed := map[ReplayState]map[ReplayState]bool{
-		ReplayReserved: {ReplayDenied: true, ReplayConnectorInvoked: true},
+		ReplayReserved:         {ReplayDenied: true, ReplayConnectorInvoked: true},
 		ReplayConnectorInvoked: {ReplayResultRejected: true, ReplayCompleted: true, ReplayIndeterminateOutcome: true},
 	}
 	for _, from := range states {
