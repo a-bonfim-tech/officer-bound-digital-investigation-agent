@@ -179,7 +179,11 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if grant.State == GrantNotYetValid {
 		return deny(ErrorNotYetValidAuthorization, "not yet valid")
 	}
-	n := e.Clock.Now().UTC()
+	// Evaluate validity against the same canonical instant recorded in the context.
+	n, err := time.Parse(timestampLayout, string(now))
+	if err != nil {
+		return deny(ErrorInternalInvariantFailure, "invalid canonical clock instant")
+	}
 	nb, _ := time.Parse(timestampLayout, string(grant.NotBefore))
 	ex, _ := time.Parse(timestampLayout, string(grant.ExpiresAt))
 	dnb, _ := time.Parse(timestampLayout, string(delegation.NotBefore))
