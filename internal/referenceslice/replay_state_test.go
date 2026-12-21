@@ -90,26 +90,12 @@ func TestReplayDuringConnectorCallLeavesOriginalCompleted(t *testing.T) {
 	}
 }
 
-// failingClock disables the replay store on its second reading, which the
-// engine takes after reservation and before the CONNECTOR_INVOKED transition.
-type failingClock struct {
-	value time.Time
-	store *ReservationStore
-	reads int
-}
-
-func (c *failingClock) Now() time.Time {
-	c.reads++
-	if c.reads == 2 {
-		c.store.Available = false
-	}
-	return c.value
-}
-
 func TestConnectorInvokedTransitionFailureFailsClosed(t *testing.T) {
 	now, _ := time.Parse(timestampLayout, "2026-08-12T10:00:00.000Z")
 	store := NewReservationStore()
-	e := &Engine{Clock: &failingClock{value: now, store: store}, Store: store}
+	store.failConnectorTransition = true
+	clock := &sequenceClock{first: now, second: now}
+	e := &Engine{Clock: clock, Store: store}
 	in, mock := validFlow()
 	out := e.Execute(in)
 	if out.Decision != PolicyDeny || out.Error == nil || out.Error.Code != ErrorStorageFailure || out.Evidence != nil || out.Policy != nil {
@@ -117,6 +103,15 @@ func TestConnectorInvokedTransitionFailureFailsClosed(t *testing.T) {
 	}
 	if mock.InvocationCount() != 0 {
 		t.Fatalf("connector invoked after failed CONNECTOR_INVOKED transition: calls=%d", mock.InvocationCount())
+	}
+	if clock.calls != 1 {
+		t.Fatalf("clock reads=%d, want 1", clock.calls)
+	}
+	if out.Result != nil {
+		t.Fatal("result released after failed transition")
+	}
+	if state := replayState(t, e, in); state != ReplayDenied {
+		t.Fatalf("replay state=%s, want DENIED", state)
 	}
 }
 
@@ -231,5 +226,49 @@ func TestConcurrentSameRequestExecutesAtMostOnce(t *testing.T) {
 	}
 	if state := replayState(t, e, in); state != ReplayCompleted {
 		t.Fatalf("record is %s, want COMPLETED", state)
+	}
+}
+
+func TestPersistentStorageFailureAfterReservationFailsClosed(t *testing.T) {
+	now, err := time.Parse(timestampLayout, "2026-08-12T10:00:00.000Z")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	store := NewReservationStore()
+	store.failStoreOnConnectorTransition = true
+
+	clock := &sequenceClock{first: now, second: now}
+	e := &Engine{Clock: clock, Store: store}
+
+	in, mock := validFlow()
+	out := e.Execute(in)
+
+	if out.Decision != PolicyDeny {
+		t.Fatalf("decision=%s, want DENY", out.Decision)
+	}
+
+	if out.Error == nil || out.Error.Code != ErrorStorageFailure {
+		t.Fatalf("expected storage failure, got %v", out.Error)
+	}
+
+	if mock.InvocationCount() != 0 {
+		t.Fatal("connector invoked despite storage failure")
+	}
+
+	if out.Policy != nil || out.Result != nil || out.Evidence != nil {
+		t.Fatal("authorization material or evidence released")
+	}
+
+	if clock.calls != 1 {
+		t.Fatalf("clock reads=%d, want 1", clock.calls)
+	}
+
+	if store.Available {
+		t.Fatal("persistent storage failure was not injected")
+	}
+
+	if state := replayState(t, e, in); state != ReplayReserved {
+		t.Fatalf("replay state=%s, want RESERVED", state)
 	}
 }

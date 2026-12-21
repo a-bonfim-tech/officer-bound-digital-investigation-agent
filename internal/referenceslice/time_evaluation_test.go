@@ -7,7 +7,7 @@ import (
 
 type sequenceClock struct {
 	first, second time.Time
-	calls int
+	calls         int
 }
 
 func (c *sequenceClock) Now() time.Time {
@@ -21,9 +21,9 @@ func (c *sequenceClock) Now() time.Time {
 func TestSingleInstantTimeEvaluation(t *testing.T) {
 	tests := []struct {
 		name, first, second string
-		delegationOnly bool
-		want PolicyDecisionValue
-		code ErrorCode
+		delegationOnly      bool
+		want                PolicyDecisionValue
+		code                ErrorCode
 	}{
 		{"backward_at_expiry", "11:00:00.000", "10:59:59.999", false, PolicyDeny, ErrorExpiredAuthorization},
 		{"forward_across_expiry", "10:59:59.999", "11:00:00.000", false, PolicyAllow, ""},
