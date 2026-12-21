@@ -4,7 +4,7 @@
 |---|---|
 | Decision ID | DEC-IMPL-005 |
 | Decision Type | BOUNDED_IMPLEMENTATION_CORRECTIVE_CHANGE |
-| Decision Revision | R1 |
+| Decision Revision | R2 |
 | Status | Effective |
 | Ratification Date | 2026-12-21 |
 | Accountable Human | André Luiz Vieira Bonfim |
@@ -42,3 +42,19 @@ Required regression coverage: all 36 known-state pairs (five accepted, 31 reject
 ## Delivery and rollback
 
 Use the dedicated branch and a pull request linked to issue #57. Validate before merge. If rollback is required, revert the corrective merge and record the reopened finding. No schema migration is authorized.
+
+## Revision R2 — Complementary fault-injection precedence correction
+
+Ratified 2026-12-21 by the Accountable Human in [issue #57](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/57#issuecomment-7919757055). R1 remains the historical baseline ([original decision](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/blob/2a0d6c88ae42f4d93663bdbf9063f86771b3d23a/docs/governance/decisions/DEC-IMPL-005-replay-state-transition-enforcement.md)); its transition relation and scope constraints remain effective.
+
+Pre-change reference for R2: `8fff07d8e2f612aa18adc36a39a6fd397cc0f71d`.
+
+Alternative B authorizes moving artificial persistent fault injection after existing availability, record lookup and permitted-transition validation, all under the existing mutex. Persistent injection must still return STORAGE_FAILURE without updating the record for a permitted connector transition; existing unavailability must still fail closed. Preserve the point-failure mechanism, global reservation, case isolation, ownership and single-instant evaluation. No other behavior changes are authorized.
+
+Local synthetic probe reported DENIED, available=false, STORAGE_FAILURE and zero connector calls for a prohibited transition with persistent injection enabled. Reported SHA-256 identifiers (original bytes not independently retrieved):
+
+- Probe source: `2efe027a0f911ca13fd327e03986aff46c99a1d71af2deeb5191de6f36e89e28`
+- Execution log: `e90b589df5a4351a9e07b23c3a56cb8c753c6e81d7f500034df0ea69bae0c4c5`
+- Environment: `59368425b553154ca9877a05754f1f45c86261436278c76ff0aa2ff0c91d57f3`
+
+Acceptance: permanent regression coverage for prohibited transitions with injection enabled, unchanged records and availability, legitimate persistent and point failures, already unavailable storage, and existing 48-case matrix and DEC-IMPL-003/004 tests. Run gofmt, go vet, full tests, race detector and official CI on the revised head. Preserve prior evidence and record new results. External exploitability and production impact are not established. Merge authorization remains separate.
