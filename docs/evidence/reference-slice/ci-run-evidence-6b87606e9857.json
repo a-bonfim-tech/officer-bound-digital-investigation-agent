@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "CI_RUN_LOG_DERIVED_EVIDENCE_RECORD",
+  "evidence_classification": "BOUNDED_NON_PRODUCTION_TECHNICAL_EVIDENCE",
+  "relationship_to_retained_manifest": "SUPPLEMENT_NOT_REPLACEMENT",
+  "retained_manifest": "docs/evidence/reference-slice/evidence-manifest.json",
+  "retained_manifest_subject_commit": "72bf0dbe6686b22e65df9186ca0c68b11ed5033b",
+  "evidence_subject_commit": "e994613de0cf129db36de4a7811995bf18001d02",
+  "evidence_subject_description": "Synthetic merge revision of PR #58, not a merge into main",
+  "workflow_file": ".github/workflows/bounded-reference-slice.yml",
+  "ci_run": {
+    "workflow": "bounded-reference-slice",
+    "run_id": 50850082735,
+    "job_id": 156944474188,
+    "event": "pull_request",
+    "pull_request": 58,
+    "head_sha": "6b87606e985704767c791158d5aaf56c11070d00",
+    "base_sha": "484d345499152f34bf0207f4a0242d20acdc2f15",
+    "checkout_sha": "e994613de0cf129db36de4a7811995bf18001d02",
+    "conclusion": "success",
+    "url": "https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50850082735"
+  },
+  "steps": [
+    {
+      "step": "Checkout exact event revision",
+      "conclusion": "success"
+    },
+    {
+      "step": "Bootstrap exact Go toolchain and frozen tools",
+      "conclusion": "success"
+    },
+    {
+      "step": "Verify identities and refresh vulnerability evidence",
+      "conclusion": "success"
+    },
+    {
+      "step": "Deterministic offline validation and security controls",
+      "conclusion": "success"
+    }
+  ],
+  "observations_from_job_log": {
+    "go_version_assertion": "go version go1.26.5 linux/amd64",
+    "govulncheck_result": "Your code is affected by 0 vulnerabilities.",
+    "govulncheck_additional_observation": "1 vulnerability in imported packages and 27 in required modules; vulnerable calls not identified.",
+    "fuzz_target": "FuzzStrictRawJSON",
+    "fuzz_execs_reported": 39207,
+    "fuzz_result": "PASS",
+    "trufflehog_verified_secrets": 0,
+    "trufflehog_unverified_secrets": 0,
+    "sbom_format_assertion": "CycloneDX:1.6",
+    "sbom_component_count_assertion": 0,
+    "evidence_file_sha256_printed_by_job": {
+      "gosec.json": "e45a2de2af9b83ff8759fd4758f3385d5b6639fd06eebdbb552d356f1ea9fe83",
+      "sbom.json": "b50a0a64610ad7403beea3b0b150851d82a1337c240048c210a9486502699a5d",
+      "trufflehog.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "prior_failed_run": {
+    "run_id": 50849298949,
+    "job_id": 156941779930,
+    "head_sha": "9fbca2dbdd7ae0a920ccc830f8451e4f40b1fb7d",
+    "checkout_sha": "ff3f5a1613d502de5c51e35f7c310802bbc636dd",
+    "conclusion": "failure",
+    "diagnosis": "Local reproduction isolated gofmt failure; vendor and dependency checks passed. Subsequent formatting-only commit passed CI.",
+    "url": "https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50849298949"
+  },
+  "job_log_retrieval": {
+    "retrieved_at": "2026-12-21",
+    "retrieved_via": "GitHub Actions job logs API via connector"
+  },
+  "limitations": [
+    "Artifact listing empty; original report bytes and raw log digest not independently verified.",
+    "Log-derived record, not workflow-generated manifest.",
+    "Adding this record changes the PR head and requires fresh CI.",
+    "Independent security assurance and production readiness not established.",
+    "Existing private persistent fault injection precedes transition validation; final review remains pending."
+  ]
+}
