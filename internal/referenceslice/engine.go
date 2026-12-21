@@ -138,13 +138,44 @@ type Engine struct {
 
 func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	now := canonicalTime(e.Clock.Now())
+
+	producer := e.auditIDs
+	if producer == nil {
+		producer = defaultAuditIDProducer
+	}
+
+	denialIDs, auditErr := producer.ReserveIDs(1)
+	if auditErr != nil {
+		return FlowOutcome{
+			Decision: PolicyDeny,
+			Error: validationFailure(
+				ErrorInternalInvariantFailure,
+				"audit identifier reservation failed",
+			),
+		}
+	}
+
+	denialID := denialIDs[0]
 	// reserved is true only after this execution reserved the request_id; only
 	// the reserving execution may transition that replay record. invoked is
 	// true once the connector has been called; after that point no outcome may
 	// be recorded as DENIED, because DENIED implies zero connector calls (I-03).
 	reserved, invoked := false, false
 	failed := func(code ErrorCode, detail string) FlowOutcome {
-		return FlowOutcome{Decision: PolicyDeny, Error: validationFailure(code, detail), Audit: []AuditEvent{denialAudit(in, now, code)}}
+		out := FlowOutcome{
+			Decision: PolicyDeny,
+			Error:    validationFailure(code, detail),
+		}
+
+		// DEC-IMPL-006 / O1-F04:
+		// Emit only contractually valid rejection audit events.
+		// Never fabricate missing or invalid contextual identifiers.
+		event := denialAudit(in, now, code, denialID)
+		if failure := ValidateGovernedObject(&event); failure == nil {
+			out.Audit = []AuditEvent{event}
+		}
+
+		return out
 	}
 	deny := func(code ErrorCode, detail string) FlowOutcome {
 		if reserved && !invoked {
@@ -246,6 +277,14 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if f := ValidateGovernedObject(&policy); f != nil {
 		return deny(f.Code, f.Detail)
 	}
+	successIDs, auditErr := producer.ReserveIDs(4)
+	if auditErr != nil {
+		return deny(
+			ErrorInternalInvariantFailure,
+			"audit identifier reservation failed before connector invocation",
+		)
+	}
+
 	// The connector is reachable only if the replay record of this execution
 	// moved to CONNECTOR_INVOKED; any store failure here fails closed (I-01, I-11).
 	if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayConnectorInvoked); t != nil {
@@ -273,7 +312,7 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if t := e.Store.Transition(in.Context.CaseID, in.Context.RequestID, ReplayCompleted); t != nil {
 		return failed(t.Code, "replay state transition to COMPLETED failed")
 	}
-	return FlowOutcome{Decision: PolicyAllow, Policy: &policy, Result: &result, Evidence: &evidence, Audit: successAudits(in, now)}
+	return FlowOutcome{Decision: PolicyAllow, Policy: &policy, Result: &result, Evidence: &evidence, Audit: successAudits(in, now, successIDs)}
 }
 
 func digestStrings(values []NonEmptyASCII) Digest {
@@ -284,15 +323,15 @@ func digestStrings(values []NonEmptyASCII) Digest {
 	}
 	return Digest(hex.EncodeToString(h.Sum(nil)))
 }
-func denialAudit(in FlowInput, at Timestamp, code ErrorCode) AuditEvent {
+func denialAudit(in FlowInput, at Timestamp, code ErrorCode, id AuditEventID) AuditEvent {
 	event, _ := AuditEventTypeForError(code)
-	return AuditEvent{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeAuditEvent, AuditEventID: in.AuditEventID, EventType: event, CaseID: in.Context.CaseID, RequestID: in.Context.RequestID, OccurredAt: at, ErrorCode: &code}
+	return AuditEvent{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeAuditEvent, AuditEventID: id, EventType: event, CaseID: in.Context.CaseID, RequestID: in.Context.RequestID, OccurredAt: at, ErrorCode: &code}
 }
-func successAudits(in FlowInput, at Timestamp) []AuditEvent {
+func successAudits(in FlowInput, at Timestamp, ids []AuditEventID) []AuditEvent {
 	events := []AuditEventType{AuditAuthorizationAllowed, AuditConnectorInvoked, AuditOperationCompleted, AuditEvidenceCreated}
 	out := make([]AuditEvent, 0, len(events))
-	for _, event := range events {
-		out = append(out, AuditEvent{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeAuditEvent, AuditEventID: in.AuditEventID, EventType: event, CaseID: in.Context.CaseID, RequestID: in.Context.RequestID, OccurredAt: at})
+	for i, event := range events {
+		out = append(out, AuditEvent{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeAuditEvent, AuditEventID: ids[i], EventType: event, CaseID: in.Context.CaseID, RequestID: in.Context.RequestID, OccurredAt: at})
 	}
 	return out
 }

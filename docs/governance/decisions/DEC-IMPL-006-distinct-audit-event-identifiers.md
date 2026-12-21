@@ -109,3 +109,122 @@ This decision records the Accountable Human authorization published on 2026-12-2
 It authorizes bounded synthetic implementation only.
 
 It does not authorize production deployment, definitive residual risk acceptance or advance pull request integration.
+
+## 10. Complementary authorized dispositions
+
+### 10.1 O1-F04 — original static finding
+
+The original O1-F04 identifies the need for independent audit
+identifier generation in early rejection paths.
+
+This historical finding retains its original designation.
+
+### 10.2 O1-F04-S1 — Invalid Governed Rejection Audit
+
+The complementary contractual finding discovered during GREEN-6A
+was authorized under the designation O1-F04 in Issue #59.
+
+O1-F04-S1 is used here solely to distinguish that complementary
+finding from the original static observation.
+
+Authorization record:
+
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59#issuecomment-7925088675
+
+Alternative A was approved.
+
+Rejection AuditEvent objects are validated before emission.
+Contractually invalid objects are not emitted when valid and
+attributable contextual information is unavailable.
+
+No contextual identifiers are fabricated.
+
+The DENY decision and applicable original error are preserved.
+The absence of structured audit events in non-attributable
+scenarios is an explicitly recognized audit limitation.
+
+### 10.3 O1-OBS-01 — Audit Failure Precedence
+
+Authorization record:
+
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59#issuecomment-7925400137
+
+Alternative A was approved.
+
+Initial audit identifier generation or reservation failure
+returns INTERNAL_INVARIANT_FAILURE and prevents connector
+invocation.
+
+Under simultaneous failures, this error may mask other
+rejection codes that would otherwise be returned.
+
+This diagnostic limitation does not authorize weakening
+fail-closed behavior, replay ownership, temporal evaluation,
+or existing authorization boundaries.
+
+### 10.4 O1-OBS-02 — Independent Caller Identifier Coincidence
+
+Deterministic synthetic testing demonstrated that a valid
+caller-supplied identifier may coincide with an independently
+generated and reserved producer identifier.
+
+Equality alone does not demonstrate direct reuse of caller
+input. Producer-controlled generation and successful
+reservation remain mandatory.
+
+This is an implementation observation, not a new normative
+decision or authorization.
+
+## 11. Implementation limitations
+
+| ID | Limitation |
+|---|---|
+| LIM-O1-01 | Absolute uniqueness across independent processes is not established. |
+| LIM-O1-02 | In-memory reservations do not survive process restarts. |
+| LIM-O1-03 | The registry grows as identifiers are reserved. |
+| LIM-O1-04 | Reserved but unused identifiers remain unavailable for reuse. |
+| LIM-O1-05 | Non-attributable rejection contexts may produce no structured audit event. |
+| LIM-O1-06 | Initial audit failures may mask other simultaneous rejection codes. |
+| LIM-O1-07 | Independently generated identifiers may coincide with valid caller identifiers. |
+| LIM-O1-08 | Returned objects are not guaranteed to be tamper-proof after delivery. |
+
+The default producer uses a shared in-memory registry within
+one process. The registry does not establish distributed or
+persistent global uniqueness.
+
+A successful execution reserves five identifiers and emits
+four audit events. The unused rejection identifier remains
+reserved.
+
+Partially completed reservations are not released for reuse
+when subsequent generation or reservation fails.
+
+These limitations are documented within the authorized
+synthetic scope. Definitive residual risk acceptance and
+production authorization have not been granted.
+
+## 12. Local implementation verification status
+
+The RED-GREEN-REFACTOR cycle has produced the following
+local verification results:
+
+- 28 permanent PROP-O1 tests passed.
+- Full regression suite passed.
+- Race detector passed.
+- Go vet passed.
+- Formatting and diff checks passed.
+- 85 historical evidence files were verified locally
+  across the investigation and implementation stages.
+
+The evidence count includes historical RED-phase evidence
+and does not imply that every historical test passed.
+
+The REFACTOR review did not identify a justified functional
+change to the validated implementation.
+
+Final acceptance traceability, clean-environment validation,
+official CI, separate merge authorization and post-merge
+verification remain integration gates.
+
+No production deployment or definitive residual risk
+acceptance is authorized.

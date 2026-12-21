@@ -52,3 +52,25 @@ An audit consumer that keys events by `audit_event_id` keeps one event and drops
 - Determinism across two executions in fresh engines.
 - Cross-flow distinctness.
 - Schema validation of each emitted event.
+
+## Subsequent governance disposition
+
+On 2026-12-21, the Accountable Human ratified Alternative B2
+through DEC-IMPL-006 and Issue #59.
+
+- [DEC-IMPL-006](../DEC-IMPL-006-distinct-audit-event-identifiers.md)
+- [Tracking issue #59](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59)
+
+The original alternatives, recommendation and acceptance
+criteria above are retained as historical proposal content.
+
+The effective implementation requirements are those of
+DEC-IMPL-006, the 20 acceptance criteria in Issue #59 and
+the authorized complementary dispositions.
+
+The original deterministic derivation proposal is not the
+ratified B2 implementation.
+
+Local synthetic implementation has been validated.
+Integration, production authorization and definitive
+residual risk acceptance remain separate governance gates.
