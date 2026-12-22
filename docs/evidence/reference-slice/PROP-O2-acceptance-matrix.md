@@ -271,3 +271,66 @@ security guarantees.
 
 The proposed classification requires final verification
 of the consolidated candidate and subsequent human review.
+
+
+---
+
+## Final accountable human acceptance
+
+Date: 2026-12-22
+
+Accepted candidate: 12d6d48514f638164ebae652038a2ce37becfbca
+
+Accepted Git tree: 3548e4222677056ee9e075bdc4e88fd372b9560d
+
+Official CI run: 51125365335.
+
+Formal acceptance record:
+
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62#issuecomment-7961311458
+
+The Accountable Human formally accepted PROP-O2
+within the ratified bounded synthetic reference slice.
+
+| Criterion | Final disposition |
+|---|---|
+| O2-AC-05 | PASS |
+| O2-AC-12 | PASS within ratified bounded synthetic scope |
+| O2-AC-14 | PASS |
+
+All other previously approved criteria remain unchanged.
+
+### Final acceptance accounting
+
+    ACCEPTANCE_CRITERIA_TOTAL=16
+    ACCEPTANCE_CRITERIA_PASS=16
+    ACCEPTANCE_CRITERIA_PARTIAL=0
+    ACCEPTANCE_CRITERIA_PENDING=0
+    BOUNDED_SYNTHETIC_ACCEPTANCE_ESTABLISHED=true
+    FULL_ACCEPTANCE_ESTABLISHED=true
+    FUNCTIONAL_SCOPE_EXPANSION_AUTHORIZED=false
+    RESIDUAL_RISK_ACCEPTED=false
+    PRODUCTION_DEPLOYMENT_AUTHORIZED=false
+    MERGE_AUTHORIZED=false
+
+Full acceptance applies exclusively to the
+identified candidate and ratified synthetic scope.
+
+### Preserved limitations
+
+- Persistent quarantine is not demonstrated.
+- Independent external operation counting is not demonstrated.
+- Absence of external connector side effects is not demonstrated.
+- Cross-process and restart guarantees are not demonstrated.
+- Universal authority non-propagation is not demonstrated.
+- Production readiness is not established.
+
+### Integration boundary
+
+This documentary reconciliation does not extend
+acceptance automatically to a subsequent Git revision.
+
+The final integration candidate requires verification
+and separate explicit merge authorization.
+
+Historical assessments above remain preserved.

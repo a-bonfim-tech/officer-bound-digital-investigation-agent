@@ -331,3 +331,78 @@ relative to recorded digests, not independent
 authentication of provenance.
 
 The consolidated candidate requires final verification.
+
+
+---
+
+## Final acceptance evidence
+
+Accepted candidate: 12d6d48514f638164ebae652038a2ce37becfbca
+
+Accepted Git tree: 3548e4222677056ee9e075bdc4e88fd372b9560d
+
+Official CI run: 51125365335.
+
+Formal acceptance: Issue #62, comment 7961311458.
+
+### Publication reconciliation
+
+Local evidence directory: `o2-publication-reconciliation.acTX3j`
+
+| Artifact | SHA-256 |
+|---|---|
+| `remote-head.txt` | `394cf517140446b9bf3f8a15996705c37f6b746842104021a43b6e7d438194fe` |
+| `pull-request.json` | `9f781bdaa9b924ebbce8c22a50cdefe7c820f0502eba94d6e813121c8970e4d6` |
+| `ci-inventory.json` | `261323c538eb24c20dd66dd2c2ba5b2e78e5701f81a8eb0ab58460510e54fd96` |
+| `environment.txt` | `c503733e1bea53c3000cbe298f97283cac2d53ffdedb8f5064d064fd02f85854` |
+
+Verified: 4/4.
+
+### Consolidated candidate CI
+
+Local evidence directory: `o2-consolidated-ci.YLu6Hp`
+
+| Artifact | SHA-256 |
+|---|---|
+| `ci-run.json` | `76340139d4d075dd0b8a01f1fe0920a2f0265121a0d613cbb0f06b0cafb6ac63` |
+| `ci-run.log` | `fe21fb0cb1284559b80f0f76f009c1e7dd750f0a568304427b48bfbad515822c` |
+| `pull-request.json` | `3315f072aa09e6851a8478c0608b53eb7de26cdbea66c18b9b706b1d4571f8f6` |
+| `remote-head.txt` | `394cf517140446b9bf3f8a15996705c37f6b746842104021a43b6e7d438194fe` |
+| `ci-verification.md` | `4284d465214a7ed2703b46222fe0f1bac9173b6aa0fcb0dcaec427be2ab0aaa6` |
+| `environment.txt` | `5ed66d95337a33388123a1298b2ef88f46b09b7b0500bfdae068eff21dee7046` |
+
+Verified: 6/6.
+
+### Final accountable human acceptance
+
+Local evidence directory: `o2-final-acceptance.QQn8xO`
+
+| Artifact | SHA-256 |
+|---|---|
+| `comments.jsonl` | `22bc2f076421981027af273dc1295e71568d5126e8fbcefe995c907dcc7a0001` |
+| `human-acceptance.json` | `05ee9ed8f2caf7f7b7c20ab759e7c37753e751013bb1f2e8f094a08ef3d9c3c4` |
+| `human-acceptance.md` | `461427bef27cc8b4418d412549063a71c01e4fd54702f6c675c137d565a56192` |
+| `pull-request.json` | `9f781bdaa9b924ebbce8c22a50cdefe7c820f0502eba94d6e813121c8970e4d6` |
+| `remote-head.txt` | `394cf517140446b9bf3f8a15996705c37f6b746842104021a43b6e7d438194fe` |
+| `environment.txt` | `ebce14de11e5fe21c7543cac4dc3cccaade1d825c741d5f73482b11357dbeff7` |
+
+Verified: 6/6.
+
+
+### Final evidence disposition
+
+    ADDITIONAL_ARTIFACTS_VERIFIED=16
+    ACCEPTANCE_CRITERIA_PASS=16
+    BOUNDED_SYNTHETIC_ACCEPTANCE_ESTABLISHED=true
+    RESIDUAL_RISK_ACCEPTED=false
+    PRODUCTION_DEPLOYMENT_AUTHORIZED=false
+    MERGE_AUTHORIZED=false
+
+These records supplement the historical evidence index.
+
+SHA-256 verification establishes integrity relative
+to recorded digests, not independent authentication
+of provenance.
+
+The accepted candidate and subsequent documentary
+integration candidate must remain distinguishable.
