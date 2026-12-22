@@ -171,14 +171,14 @@ Accountable Human decisions.
 |---|---|---|
 | X1 — Single-instant time evaluation | DEC-IMPL-004 | Integrated |
 | O3.1 — Replay state transition enforcement | DEC-IMPL-005 R2 | Integrated |
-| O1 — Distinct audit event identifiers | DEC-IMPL-006, Alternative B2 | Candidate implementation locally validated |
+| O1 — Distinct audit event identifiers | DEC-IMPL-006, Alternative B2 | Integrated — PR #60 |
 | O2 — Outcome after connector invocation | PROP-O2 | Pending |
 | O3.2 — Append-only replay lifecycle | PROP-O3 | Pending |
 | O4 — Domain-separated result and provenance digests | PROP-O4 | Pending |
 
-### PROP-O1 candidate implementation
+### PROP-O1 integrated implementation
 
-The candidate implementation introduces:
+The integrated implementation introduces:
 
 - Producer-controlled audit identifier generation using
   cryptographically secure 128-bit random values.
@@ -194,9 +194,13 @@ Local synthetic verification recorded 28 passing permanent
 PROP-O1 tests, successful regression checks and successful
 race detection.
 
-These results describe the locally validated candidate
-implementation. They do not establish official CI acceptance,
-main-branch integration or production readiness.
+Alternative B2 was integrated into main through PR #60
+on 2026-12-21 at 21:17:00 UTC.
+
+Official pre-merge CI (50899154256) and post-merge CI
+(50901162389) completed successfully.
+These results remain restricted to the bounded synthetic
+reference slice and do not establish production readiness.
 
 ### Audit identifier limitations
 

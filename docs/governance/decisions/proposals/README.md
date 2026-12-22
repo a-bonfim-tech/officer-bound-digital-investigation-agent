@@ -1,13 +1,15 @@
 # Decision Proposals
 
-Proposals in this folder are **not effective**. They analyse open findings and offer alternatives for the Accountable Human to decide. No proposal here changes a contract, invariant, ADR, schema or implementation. Each one becomes effective only through a separate decision record ratified by the Accountable Human (`IMP-REQ-205`), followed by a separately reviewed implementation.
+Proposal documents are **not independently normative**.
+Ratified decisions govern authorized implementation and
+integration within their explicitly defined scope. Proposal documents analyse open findings and offer alternatives for the Accountable Human to decide. No proposal here changes a contract, invariant, ADR, schema or implementation. Each one becomes effective only through a separate decision record ratified by the Accountable Human (`IMP-REQ-205`), followed by a separately reviewed implementation.
 
 | Proposal | Finding | Contract area | Status |
 |---|---|---|---|
-| [PROP-O1](PROP-O1-distinct-audit-event-identifiers.md) | Success audit events share one `audit_event_id` | Identifier uniqueness | B2 ratified under DEC-IMPL-006; local implementation validated; integration pending |
+| [PROP-O1](PROP-O1-distinct-audit-event-identifiers.md) | Success audit events share one `audit_event_id` | Identifier uniqueness | B2 ratified under DEC-IMPL-006; integrated through PR #60 |
 | [PROP-O2](PROP-O2-outcome-after-connector-invocation.md) | `DENY` reported after one connector call | I-03, error contract | Proposed |
-| [PROP-O3](PROP-O3-append-only-replay-lifecycle.md) | Replay record updated in place | Storage and persistence | Proposed |
+| [PROP-O3](PROP-O3-append-only-replay-lifecycle.md) | Replay record updated in place | Storage and persistence | O3.1 integrated under DEC-IMPL-005 R2; O3.2 pending |
 | [PROP-O4](PROP-O4-domain-separated-result-and-provenance-digests.md) | Result/provenance digests not domain-separated | Canonicalization and integrity | Proposed |
-| [PROP-X1](PROP-X1-single-instant-time-evaluation.md) | Validity uses a second clock reading | Freshness and validity | Proposed |
+| [PROP-X1](PROP-X1-single-instant-time-evaluation.md) | Validity uses a second clock reading | Freshness and validity | Integrated under DEC-IMPL-004 |
 
 Findings O1–O4 were recorded in `DEC-IMPL-003`; X1 in the OBDIA completion report of 2026-11-28. Contract references are to `docs/governance/contracts/REFERENCE_SLICE_SECURITY_DATA_CONTRACTS.md` (`OBDIA-CONTRACT-RS-001` v2.0.0) at commit `578b4a12ef4a0d86b3142997a24faf68f3c75802`.

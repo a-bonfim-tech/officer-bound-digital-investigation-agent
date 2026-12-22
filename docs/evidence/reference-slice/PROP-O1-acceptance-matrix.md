@@ -113,4 +113,30 @@ references or documented implementation support.
 
 This matrix is not a final acceptance certificate.
 
-Formal implementation-cycle closure remains pending.
+At the candidate verification stage, formal implementation-cycle
+closure remained pending. See the post-merge disposition below.
+
+
+## Post-merge acceptance disposition
+
+- Governance decision: DEC-IMPL-006.
+- Approved alternative: B2.
+- Integrated pull request: #60.
+- Tracking issue: #59 (closed).
+- Permanent PROP-O1 tests: 28/28 PASS.
+- Official pre-merge CI: SUCCESS (50899154256).
+- Official post-merge CI: SUCCESS (50901162389).
+- Integrated Git tree equivalence: PASS.
+
+### Final acceptance classification
+
+- 17 criteria have passing technical verification references.
+- O1-AC-11 and O1-AC-20 pass within the explicitly tested scope.
+- O1-AC-12 is satisfied through documented uniqueness and
+  persistence boundaries.
+
+All 20 criteria have technical or documentary traceability
+within the bounded synthetic reference slice.
+
+Production authorization, independent security certification
+and definitive residual risk acceptance remain unestablished.
