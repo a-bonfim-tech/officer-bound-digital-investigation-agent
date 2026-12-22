@@ -231,7 +231,22 @@ Terminal/failure states are `INPUT_REJECTED`, `REPLAY_REJECTED`, `DENIED`, `CONN
 ```text
 I-01 connector call requires current exact ALLOW
 I-02 evidence requires completed authorized operation
-I-03 DENY implies zero connector calls
+I-03 An authorization denial implies zero connector calls.
+     Any failure before connector invocation must return DENY
+     with zero connector calls.
+     An external DENY after connector invocation represents
+     an unsuccessful execution and does not imply that the
+     connector was never called.
+     Post-invocation failure must not release policy,
+     connector results or evidence, authorize follow-up
+     operations, or transition the replay record to DENIED.
+     If a required replay transition fails, the execution
+     must fail closed without claiming an unrecorded
+     terminal state.
+     No connector invocation is permitted without valid
+     authorization and satisfaction of the existing
+     pre-invocation security requirements.
+     Normative clarification authorized by DEC-IMPL-007.
 I-04 malformed context cannot become valid evaluation context
 I-05 revoked grant is terminal
 I-06 request_id can be globally reserved only once and can result in at most one execution attempt across all cases in the bounded slice
