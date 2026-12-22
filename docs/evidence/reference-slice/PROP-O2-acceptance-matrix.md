@@ -199,3 +199,75 @@ blockers:
 The authorization does not resolve the outstanding
 acceptance criteria or extend the bounded synthetic
 implementation scope.
+
+
+---
+
+## Complementary acceptance assessment
+
+Date: 2026-12-22
+
+Reference candidate: 045f5c07732ed7436874551444f2107841a1e84d
+
+Ratification:
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62#issuecomment-7960878339
+
+Normative addendum:
+`docs/governance/decisions/DEC-IMPL-007-CV017-clarification.md`
+
+This assessment supplements the historical matrix above.
+It does not rewrite the earlier human disposition.
+
+| Criterion | Historical status | Complementary assessment |
+|---|---|---|
+| O2-AC-05 | PARTIAL | PASS proposed |
+| O2-AC-12 | PARTIAL | PASS proposed within ratified synthetic scope |
+| O2-AC-14 | PENDING | PASS proposed |
+
+### O2-AC-05
+
+Instrumented post-invocation verification demonstrates
+invalid evidence rejection and the permitted transition
+to INDETERMINATE_OUTCOME.
+
+### O2-AC-12
+
+Complementary verification supports logical containment,
+absence of successful completion and evidence creation,
+terminal state preservation, replay containment and
+independent authorization of distinct requests.
+
+The assessment is restricted to the ratified bounded
+synthetic interpretation of CV-017.
+
+### O2-AC-14
+
+Normative reconciliation and fifty top-level regression
+tests support preservation of previously ratified
+security guarantees.
+
+### Remaining limitations
+
+- Persistent quarantine is not demonstrated.
+- Independent external operation counting is not demonstrated.
+- Absence of external connector side effects is not demonstrated.
+- Cross-process and restart guarantees are not demonstrated.
+- Universal authority non-propagation is not demonstrated.
+- Production readiness is not established.
+
+### Proposed acceptance accounting
+
+    ACCEPTANCE_CRITERIA_TOTAL=16
+    ACCEPTANCE_CRITERIA_PASS_PROPOSED=16
+    ACCEPTANCE_CRITERIA_PARTIAL_PROPOSED=0
+    ACCEPTANCE_CRITERIA_PENDING_PROPOSED=0
+    FINAL_CANDIDATE_VERIFICATION_PENDING=true
+    NORMATIVE_CLARIFICATION_RATIFIED=true
+    FULL_ACCEPTANCE_ESTABLISHED=false
+    FUNCTIONAL_SCOPE_EXPANSION_AUTHORIZED=false
+    RESIDUAL_RISK_ACCEPTED=false
+    PRODUCTION_DEPLOYMENT_AUTHORIZED=false
+    MERGE_AUTHORIZED=false
+
+The proposed classification requires final verification
+of the consolidated candidate and subsequent human review.
