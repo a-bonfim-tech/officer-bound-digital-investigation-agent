@@ -2,7 +2,7 @@
 
 Proposal documents are **not independently normative**.
 Ratified decisions govern authorized implementation and
-integration within their explicitly defined scope. They analyse open findings and offer alternatives for the Accountable Human to decide. No proposal here changes a contract, invariant, ADR, schema or implementation. Each one becomes effective only through a separate decision record ratified by the Accountable Human (`IMP-REQ-205`), followed by a separately reviewed implementation.
+integration within their explicitly defined scope. Proposal documents analyse open findings and offer alternatives for the Accountable Human to decide. No proposal here changes a contract, invariant, ADR, schema or implementation. Each one becomes effective only through a separate decision record ratified by the Accountable Human (`IMP-REQ-205`), followed by a separately reviewed implementation.
 
 | Proposal | Finding | Contract area | Status |
 |---|---|---|---|
