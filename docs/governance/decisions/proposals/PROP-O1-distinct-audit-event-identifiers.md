@@ -71,6 +71,14 @@ the authorized complementary dispositions.
 The original deterministic derivation proposal is not the
 ratified B2 implementation.
 
-Local synthetic implementation has been validated.
-Integration, production authorization and definitive
-residual risk acceptance remain separate governance gates.
+Alternative B2 was validated and integrated into main
+through PR #60 on 2026-12-21 at 21:17:00 UTC.
+
+The conditional Accountable Human merge authorization
+is recorded in Issue #59, comment 7926777312.
+
+The integrated implementation remains restricted to the
+bounded synthetic reference slice.
+
+Production authorization and definitive residual risk
+acceptance have not been granted.

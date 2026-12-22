@@ -186,3 +186,42 @@ and remain preserved separately.
 
 Production authorization and definitive residual
 risk acceptance have not been granted.
+
+
+## Final integration evidence
+
+| Reference | Identifier |
+|---|---|
+| Reference baseline | `5d0de342d48914ac575287a97062dc6d120ec5d3` |
+| Governance commit | `0b43adcdb801696b5221637addb34442a4df7fc3` |
+| RED commit | `08482d0915b7c913f64fb1c8a65c6e75daf4da41` |
+| GREEN commit | `5894932cb9444e14d7f35610761fb4eac9450934` |
+| Synthetic CI merge | `d88dcbb9b2fed938a65f17534bb3f91417061560` |
+| Final merge commit | `fab2e05830a2b0415fe221e5f5e02a34f1956f2a` |
+| Validated Git tree | `430b41ff433305e1b029e30fd4755b43d844b83c` |
+
+### Official evidence references
+
+- Tracking issue:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59
+- Integrated pull request:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/pull/60
+- Accountable Human merge authorization:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59#issuecomment-7926777312
+- Official pre-merge CI:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50899154256
+- Official post-merge CI:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/50901162389
+
+### Evidence boundaries
+
+Integration completed on 2026-12-21 at 21:17:00 UTC.
+
+The formal merge authorization records 110 verified evidence
+entries across the implementation cycle.
+
+Historical evidence manifests retain their original commit
+identities and verification scope.
+
+No production evidence, formal compliance certification or
+definitive residual risk acceptance is established by this record.

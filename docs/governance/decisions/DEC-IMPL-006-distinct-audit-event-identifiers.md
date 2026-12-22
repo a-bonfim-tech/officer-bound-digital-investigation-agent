@@ -228,3 +228,43 @@ verification remain integration gates.
 
 No production deployment or definitive residual risk
 acceptance is authorized.
+
+
+## 13. Post-merge integration record
+
+This section records subsequent integration evidence.
+It does not amend the original ratified decision.
+
+- Approved alternative: B2
+- Tracking issue: #59 (closed)
+- Integrated pull request: #60
+- Integration timestamp: 2026-12-21T21:17:00Z
+- GREEN commit: `5894932cb9444e14d7f35610761fb4eac9450934`
+- Merge commit: `fab2e05830a2b0415fe221e5f5e02a34f1956f2a`
+- Validated Git tree: `430b41ff433305e1b029e30fd4755b43d844b83c`
+
+### 13.1. Accountable Human merge authorization
+
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/59#issuecomment-7926777312
+
+### 13.2. Verification results
+
+- Permanent PROP-O1 tests: 28/28 PASS.
+- Full regression suite: PASS.
+- Race detector: PASS.
+- Go vet: PASS.
+- Official pre-merge CI: SUCCESS (50899154256).
+- Official post-merge CI: SUCCESS (50901162389).
+- Integrated Git tree equivalence: PASS.
+- Acceptance criteria: 20/20 with technical or documentary traceability.
+
+### 13.3. Governance boundaries
+
+All eight documented implementation limitations remain applicable.
+
+Integration does not constitute production authorization,
+independent security certification or definitive residual
+risk acceptance.
+
+PROP-O2, PROP-O3.2 and PROP-O4 remain outside the
+implementation authorization granted by DEC-IMPL-006.
