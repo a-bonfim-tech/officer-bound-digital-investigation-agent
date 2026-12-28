@@ -1,7 +1,9 @@
 package referenceslice
 
 import (
-	"os"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -94,13 +96,24 @@ func TestF2EvidenceFaultIsTestOnly(t *testing.T) {
 		if strings.HasSuffix(name, "_test.go") {
 			continue
 		}
-		source, err := os.ReadFile(name)
+		file, err := parser.ParseFile(token.NewFileSet(), name, nil, 0)
 		if err != nil {
 			t.Fatal(err)
 		}
-		text := string(source)
-		if strings.Contains(text, "evidenceFault =") || strings.Contains(text, "evidenceFault:") {
-			t.Fatalf("%s assigns evidenceFault", name)
-		}
+		ast.Inspect(file, func(n ast.Node) bool {
+			switch node := n.(type) {
+			case *ast.AssignStmt:
+				for _, target := range node.Lhs {
+					if sel, ok := target.(*ast.SelectorExpr); ok && sel.Sel.Name == "evidenceFault" {
+						t.Errorf("%s assigns evidenceFault", name)
+					}
+				}
+			case *ast.KeyValueExpr:
+				if key, ok := node.Key.(*ast.Ident); ok && key.Name == "evidenceFault" {
+					t.Errorf("%s sets evidenceFault", name)
+				}
+			}
+			return true
+		})
 	}
 }
