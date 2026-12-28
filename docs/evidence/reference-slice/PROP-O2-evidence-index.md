@@ -406,3 +406,24 @@ of provenance.
 
 The accepted candidate and subsequent documentary
 integration candidate must remain distinguishable.
+
+
+## Final integration evidence
+
+| Reference | Identifier |
+|---|---|
+| Reference baseline | `f1fd9f6f941e726390c28bf7ae7079c44c5a68e5` |
+| First accepted candidate | `12d6d48514f638164ebae652038a2ce37becfbca` |
+| Authorized candidate | `2001c29e9ea25e8617b507dba345d86a80d5503e` |
+| Final merge commit | `17e556ff248c86903d5485c47c2e7860f18ade00` |
+| Validated Git tree | `34f2872d07e3247d0c9e0d96695dace7195f0c83` |
+
+- Merge authorization:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62#issuecomment-8156755657
+- Official pre-merge CI:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/52334785049
+- Official post-merge CI:
+  https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/actions/runs/52336262714
+
+Historical evidence manifests retain their original commit
+identities and verification scope.

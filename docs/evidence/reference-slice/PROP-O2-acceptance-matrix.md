@@ -334,3 +334,16 @@ The final integration candidate requires verification
 and separate explicit merge authorization.
 
 Historical assessments above remain preserved.
+
+
+## Post-merge acceptance disposition
+
+- Governance decision: DEC-IMPL-007.
+- Approved alternative: A2.
+- Integrated pull request: #63.
+- Official pre-merge CI: SUCCESS (52334785049).
+- Official post-merge CI: SUCCESS (52336262714).
+- Integrated Git tree equivalence: PASS.
+
+The final classification of 16/16 PASS is unchanged and
+applies only to the bounded synthetic reference slice.

@@ -172,7 +172,7 @@ Accountable Human decisions.
 | X1 — Single-instant time evaluation | DEC-IMPL-004 | Integrated |
 | O3.1 — Replay state transition enforcement | DEC-IMPL-005 R2 | Integrated |
 | O1 — Distinct audit event identifiers | DEC-IMPL-006, Alternative B2 | Integrated — PR #60 |
-| O2 — Outcome after connector invocation | PROP-O2 | Pending |
+| O2 — Outcome after connector invocation | DEC-IMPL-007, Alternative A2 | Integrated — PR #63 |
 | O3.2 — Append-only replay lifecycle | PROP-O3 | Pending |
 | O4 — Domain-separated result and provenance digests | PROP-O4 | Pending |
 

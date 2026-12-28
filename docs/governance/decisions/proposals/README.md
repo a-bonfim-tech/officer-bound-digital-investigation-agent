@@ -7,7 +7,7 @@ integration within their explicitly defined scope. Proposal documents analyse op
 | Proposal | Finding | Contract area | Status |
 |---|---|---|---|
 | [PROP-O1](PROP-O1-distinct-audit-event-identifiers.md) | Success audit events share one `audit_event_id` | Identifier uniqueness | B2 ratified under DEC-IMPL-006; integrated through PR #60 |
-| [PROP-O2](PROP-O2-outcome-after-connector-invocation.md) | `DENY` reported after one connector call | I-03, error contract | Proposed |
+| [PROP-O2](PROP-O2-outcome-after-connector-invocation.md) | `DENY` reported after one connector call | I-03, error contract | A2 ratified under DEC-IMPL-007; integrated through PR #63 |
 | [PROP-O3](PROP-O3-append-only-replay-lifecycle.md) | Replay record updated in place | Storage and persistence | O3.1 integrated under DEC-IMPL-005 R2; O3.2 pending |
 | [PROP-O4](PROP-O4-domain-separated-result-and-provenance-digests.md) | Result/provenance digests not domain-separated | Canonicalization and integrity | Proposed |
 | [PROP-X1](PROP-X1-single-instant-time-evaluation.md) | Validity uses a second clock reading | Freshness and validity | Integrated under DEC-IMPL-004 |

@@ -49,3 +49,23 @@ The external `DENY` is fail-closed and safe for a caller that checks only `Decis
 
 - Existing post-call tests keep passing.
 - A table test asserting criteria 2 and 3 for each failure path, including the connector-call count.
+
+
+## Subsequent governance disposition
+
+On 2026-12-22, the Accountable Human ratified Alternative A2
+through DEC-IMPL-007 and Issue #62. A2 is defined in
+Issue #62; it is not one of the options listed above.
+
+- [DEC-IMPL-007](../DEC-IMPL-007-outcome-after-connector-invocation.md)
+- [CV-017 clarification](../DEC-IMPL-007-CV017-clarification.md)
+- [Tracking issue #62](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62)
+
+The original alternatives, recommendation and acceptance
+criteria above are retained as historical proposal content.
+
+Alternative A2 was integrated into main through PR #63
+on 2026-12-28 at 16:24:30 UTC.
+
+Production authorization and definitive residual risk
+acceptance have not been granted.

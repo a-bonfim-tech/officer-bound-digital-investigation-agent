@@ -168,3 +168,43 @@ authorized integration.
 
 Ratification alone does not establish satisfaction of
 the acceptance criteria or completion of PROP-O2.
+
+
+## 11. Post-merge integration record
+
+This section records subsequent integration evidence.
+It does not amend the original ratified decision.
+
+- Approved alternative: A2
+- Tracking issue: #62
+- Integrated pull request: #63
+- Integration timestamp: 2026-12-28T16:24:30Z
+- Authorized candidate: `2001c29e9ea25e8617b507dba345d86a80d5503e`
+- Merge commit: `17e556ff248c86903d5485c47c2e7860f18ade00`
+- Validated Git tree: `34f2872d07e3247d0c9e0d96695dace7195f0c83`
+
+### 11.1. Accountable Human merge authorization
+
+https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62#issuecomment-8156755657
+
+The authorization waived the independent human review
+requested in PR #63. That review was not performed.
+An AI-assisted technical review was performed; it is not
+an independent human review.
+
+### 11.2. Verification results
+
+- Official pre-merge CI: SUCCESS (52334785049).
+- Official post-merge CI: SUCCESS (52336262714).
+- Integrated Git tree equivalence: PASS.
+- Acceptance criteria: 16/16 PASS within the ratified
+  bounded synthetic scope.
+
+### 11.3. Governance boundaries
+
+All limitations stated in this decision and in the CV-017
+clarification remain applicable.
+
+Integration does not constitute production authorization,
+independent security certification or definitive residual
+risk acceptance.
