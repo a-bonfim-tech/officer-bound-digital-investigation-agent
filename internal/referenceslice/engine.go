@@ -1,8 +1,6 @@
 package referenceslice
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"slices"
 	"strings"
 	"sync"
@@ -137,7 +135,15 @@ type Engine struct {
 	auditIDs *AuditIDProducer
 	// evidenceFault is a test-only fault injection point; it is nil in normal use.
 	evidenceFault func(*EvidenceEnvelope)
+	// digestFault is a test-only fault injection point; it is nil in normal use.
+	digestFault func(ObjectType) *ValidationError
 }
+
+// Producer identity recorded in every ProvenanceRecord (DEC-IMPL-008).
+const (
+	provenanceProducer        NonEmptyASCII = "obdia-reference-slice"
+	provenanceProducerVersion NonEmptyASCII = "1"
+)
 
 // Execute evaluates private copies of the grant, delegation and capability.
 // Copying is not synchronized: callers must not modify these objects
@@ -286,6 +292,12 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if f := ValidateGovernedObject(&policy); f != nil {
 		return deny(f.Code, f.Detail)
 	}
+	// Provenance is fixed before invocation: a digest failure here means zero
+	// connector calls.
+	provenance, f := e.provenanceDigest(&policy, &in.Request, now)
+	if f != nil {
+		return deny(f.Code, f.Detail)
+	}
 	successIDs, auditErr := producer.ReserveIDs(4)
 	if auditErr != nil {
 		return deny(
@@ -312,8 +324,10 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 			return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "authority-like connector result")
 		}
 	}
-	resultDigest := digestStrings(result.ResultData)
-	provenance := digestStrings([]NonEmptyASCII{NonEmptyASCII(policy.DecisionID), NonEmptyASCII(in.Request.OperationID)})
+	resultDigest, f := e.governedDigest(&result, ObjectTypeConnectorResult)
+	if f != nil {
+		return afterInvocation(ReplayIndeterminateOutcome, f.Code, f.Detail)
+	}
 	evidence := EvidenceEnvelope{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeEvidenceEnvelope, EvidenceID: in.EvidenceID, OfficerID: in.Context.OfficerID, CaseID: in.Context.CaseID, AuthorizationGrantID: grant.AuthorizationGrantID, DelegationID: delegation.DelegationID, RequestID: in.Context.RequestID, PolicyDecisionID: policy.DecisionID, ConnectorID: in.Context.ConnectorID, OperationID: in.Request.OperationID, ResultDigest: resultDigest, CreatedAt: now, ProvenanceDigest: provenance}
 	if e.evidenceFault != nil {
 		e.evidenceFault(&evidence)
@@ -329,13 +343,29 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	return FlowOutcome{Decision: PolicyAllow, Policy: &policy, Result: &result, Evidence: &evidence, Audit: successAudits(in, now, successIDs)}
 }
 
-func digestStrings(values []NonEmptyASCII) Digest {
-	h := sha256.New()
-	for _, v := range values {
-		h.Write([]byte(v))
-		h.Write([]byte{0})
+func (e *Engine) governedDigest(object any, objectType ObjectType) (Digest, *ValidationError) {
+	if e.digestFault != nil {
+		if f := e.digestFault(objectType); f != nil {
+			return "", f
+		}
 	}
-	return Digest(hex.EncodeToString(h.Sum(nil)))
+	digest, _, f := IntegrityDigest(object, objectType)
+	return digest, f
+}
+
+// provenanceDigest links the evidence to the policy decision, the connector
+// request and, through prior_link_digest, the authorization context.
+func (e *Engine) provenanceDigest(policy *PolicyDecision, request *ConnectorRequest, at Timestamp) (Digest, *ValidationError) {
+	policyDigest, f := e.governedDigest(policy, ObjectTypePolicyDecision)
+	if f != nil {
+		return "", f
+	}
+	requestDigest, f := e.governedDigest(request, ObjectTypeConnectorRequest)
+	if f != nil {
+		return "", f
+	}
+	record := ProvenanceRecord{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeProvenanceRecord, Producer: provenanceProducer, ProducerVersion: provenanceProducerVersion, SourceDigests: []Digest{policyDigest, requestDigest}, PriorLinkDigest: policy.CanonicalInputHash, CreatedAt: at}
+	return e.governedDigest(&record, ObjectTypeProvenanceRecord)
 }
 func snapshotGrant(g *AuthorizationGrant) *AuthorizationGrant {
 	c := *g

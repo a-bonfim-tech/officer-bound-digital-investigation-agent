@@ -183,3 +183,42 @@ func TestO4GoldenVectors(t *testing.T) {
 		t.Fatalf("found %d of %d golden vectors", found, len(expected))
 	}
 }
+
+// DEC-IMPL-008: criteria 5 and 6.
+func TestO4DigestFailuresFailClosed(t *testing.T) {
+	tests := []struct {
+		object ObjectType
+		calls  int
+		state  ReplayState
+	}{
+		{ObjectTypePolicyDecision, 0, ReplayDenied},
+		{ObjectTypeConnectorRequest, 0, ReplayDenied},
+		{ObjectTypeProvenanceRecord, 0, ReplayDenied},
+		{ObjectTypeConnectorResult, 1, ReplayIndeterminateOutcome},
+	}
+	for _, tc := range tests {
+		t.Run(string(tc.object), func(t *testing.T) {
+			in, mock := validFlow()
+			e := engine()
+			e.digestFault = func(objectType ObjectType) *ValidationError {
+				if objectType == tc.object {
+					return validationFailure(ErrorIntegrityFailure, "synthetic digest failure")
+				}
+				return nil
+			}
+			out := e.Execute(in)
+			if out.Decision != PolicyDeny || out.Error == nil || out.Error.Code != ErrorIntegrityFailure {
+				t.Fatalf("unexpected outcome: %s %+v", out.Decision, out.Error)
+			}
+			if out.Policy != nil || out.Result != nil || out.Evidence != nil {
+				t.Fatal("failed flow released policy, result or evidence")
+			}
+			if mock.InvocationCount() != tc.calls {
+				t.Fatalf("connector calls=%d, want %d", mock.InvocationCount(), tc.calls)
+			}
+			if state, ok := e.Store.State(in.Context.CaseID, in.Context.RequestID); !ok || state != tc.state {
+				t.Fatalf("replay state=%s, want %s", state, tc.state)
+			}
+		})
+	}
+}
