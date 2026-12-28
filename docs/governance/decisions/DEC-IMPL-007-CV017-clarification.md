@@ -18,6 +18,19 @@ Ratification source:
 
 https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/62#issuecomment-7960878339
 
+Terminology note:
+
+In this document and in the related Issue #62 records,
+"Alternative B" denotes the resolution approach selected
+for O2-AC-12 in comment 7960659777: a bounded normative
+clarification of CV-017.
+
+It does not denote Option B of the PROP-O2 proposal
+document, which was not approved.
+
+The approved alternative for PROP-O2 remains A2,
+as defined in Issue #62.
+
 ## 2. Scope
 
 This clarification applies exclusively to the

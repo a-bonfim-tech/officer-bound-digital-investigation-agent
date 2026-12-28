@@ -6,6 +6,7 @@
 | Version | `2.0.0` |
 | Status | `Approved corrective specification / retained by DEC-SPEC-001` |
 | Corrective decision date | `2026-08-12` |
+| Normative amendment | `2026-12-22` / `DEC-IMPL-007`: clarification of I-03 only; contract version and `schema_version` remain `2.0.0` |
 | Historical authority | `DEC-CONTRACT-001` / version `1.0.0` |
 | Accountable Human | André Luiz Vieira Bonfim |
 | Governed baseline | `b07048df9b811a74731b3af90f89356206b9f9ba` |
