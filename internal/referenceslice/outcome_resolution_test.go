@@ -2,38 +2,17 @@ package referenceslice
 
 import "testing"
 
-// o2EvidenceFaultConnector injects a synchronous synthetic
-// fault into a shared authorization fixture after invocation.
-// It does not model real connector access to authorization data.
-type o2EvidenceFaultConnector struct {
-	inner *LocalMock
-	grant *AuthorizationGrant
-}
-
-func (c *o2EvidenceFaultConnector) Invoke(
-	req ConnectorRequest,
-) ConnectorResult {
-	result := c.inner.Invoke(req)
-	c.grant.AuthorizationGrantID = GrantID("invalid")
-	return result
-}
-
 // DEC-IMPL-007: O2-AC-05.
 func TestO2ResolutionInvalidEvidenceAfterInvocation(t *testing.T) {
 	e := engine()
 	in, mock := validFlow()
 
-	originalGrantID := in.Grant.AuthorizationGrantID
-
-	in.Connector = &o2EvidenceFaultConnector{
-		inner: mock,
-		grant: in.Grant,
+	// Synthetic fault: evidence becomes invalid after invocation.
+	e.evidenceFault = func(evidence *EvidenceEnvelope) {
+		evidence.AuthorizationGrantID = GrantID("invalid")
 	}
 
 	out := e.Execute(in)
-
-	// Restore the synthetic fixture before replay verification.
-	in.Grant.AuthorizationGrantID = originalGrantID
 
 	if mock.InvocationCount() != 1 {
 		t.Fatalf("connector calls=%d, want 1",

@@ -1,6 +1,11 @@
 package referenceslice
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
 
 // snapshotConnector mutates caller-owned objects during invocation. It models
 // in-process aliasing, not access by a real external connector.
@@ -73,5 +78,29 @@ func TestF2ReleasedOutcomeIgnoresLaterInputChanges(t *testing.T) {
 	in.Delegation.DelegationID = "dlg_00000000000000000000000000000099"
 	if *out.Policy != policy || *out.Evidence != evidence {
 		t.Fatal("released outcome changed with the caller input")
+	}
+}
+
+// F2: the fault injection point must never be assigned outside tests.
+func TestF2EvidenceFaultIsTestOnly(t *testing.T) {
+	if engine().evidenceFault != nil {
+		t.Fatal("evidenceFault must be nil by default")
+	}
+	files, err := filepath.Glob("*.go")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("source files unavailable: %v", err)
+	}
+	for _, name := range files {
+		if strings.HasSuffix(name, "_test.go") {
+			continue
+		}
+		source, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(source)
+		if strings.Contains(text, "evidenceFault =") || strings.Contains(text, "evidenceFault:") {
+			t.Fatalf("%s assigns evidenceFault", name)
+		}
 	}
 }
