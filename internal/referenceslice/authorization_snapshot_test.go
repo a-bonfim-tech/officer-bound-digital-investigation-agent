@@ -83,11 +83,12 @@ func TestF2ReleasedOutcomeIgnoresLaterInputChanges(t *testing.T) {
 	}
 }
 
-// F2: the fault injection point must never be assigned outside tests.
+// F2 and O4: fault injection points must never be assigned outside tests.
 func TestF2EvidenceFaultIsTestOnly(t *testing.T) {
-	if engine().evidenceFault != nil {
-		t.Fatal("evidenceFault must be nil by default")
+	if e := engine(); e.evidenceFault != nil || e.digestFault != nil {
+		t.Fatal("fault injection points must be nil by default")
 	}
+	isFault := func(name string) bool { return name == "evidenceFault" || name == "digestFault" }
 	files, err := filepath.Glob("*.go")
 	if err != nil || len(files) == 0 {
 		t.Fatalf("source files unavailable: %v", err)
@@ -104,13 +105,13 @@ func TestF2EvidenceFaultIsTestOnly(t *testing.T) {
 			switch node := n.(type) {
 			case *ast.AssignStmt:
 				for _, target := range node.Lhs {
-					if sel, ok := target.(*ast.SelectorExpr); ok && sel.Sel.Name == "evidenceFault" {
-						t.Errorf("%s assigns evidenceFault", name)
+					if sel, ok := target.(*ast.SelectorExpr); ok && isFault(sel.Sel.Name) {
+						t.Errorf("%s assigns %s", name, sel.Sel.Name)
 					}
 				}
 			case *ast.KeyValueExpr:
-				if key, ok := node.Key.(*ast.Ident); ok && key.Name == "evidenceFault" {
-					t.Errorf("%s sets evidenceFault", name)
+				if key, ok := node.Key.(*ast.Ident); ok && isFault(key.Name) {
+					t.Errorf("%s sets %s", name, key.Name)
 				}
 			}
 			return true
