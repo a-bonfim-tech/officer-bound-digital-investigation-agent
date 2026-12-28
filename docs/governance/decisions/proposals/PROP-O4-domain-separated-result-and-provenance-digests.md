@@ -46,3 +46,7 @@ Because `NonEmptyASCII` excludes 0x00, the encoding is injective within one purp
 - Cross-purpose collision test: result data `[decision_id, operation_id]` must not produce equal digests (equal today).
 - Golden-vector tests for both digests.
 - Envelope integrity test still detects tampering.
+
+## Subsequent governance disposition
+
+Alternative A was ratified on 2026-12-28 through [DEC-IMPL-008](../DEC-IMPL-008-domain-separated-result-and-provenance-digests.md) and [Issue #64](https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/issues/64). The content above is retained as the historical proposal.

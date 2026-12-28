@@ -7,6 +7,7 @@
 | Status | `Approved corrective specification / retained by DEC-SPEC-001` |
 | Corrective decision date | `2026-08-12` |
 | Normative amendment | `2026-12-22` / `DEC-IMPL-007`: clarification of I-03 only; contract version and `schema_version` remain `2.0.0` |
+| Normative amendment | `2026-12-28` / `DEC-IMPL-008`: definition of `result_digest` and `provenance_digest`; contract version and `schema_version` remain `2.0.0` |
 | Historical authority | `DEC-CONTRACT-001` / version `1.0.0` |
 | Accountable Human | André Luiz Vieira Bonfim |
 | Governed baseline | `b07048df9b811a74731b3af90f89356206b9f9ba` |
@@ -217,6 +218,27 @@ ASCII("OBDIA") || 0x00
 ```
 
 Canonicalization failure means `NO_HASH`, `NO_ALLOW`, `NO_VALID_EVIDENCE`, `FAIL_CLOSED`; no fallback encoding exists.
+
+### Evidence digests
+
+`EvidenceEnvelope` digests use the same preimage (`DEC-IMPL-008`):
+
+```text
+result_digest     = SHA-256 preimage digest of the complete validated ConnectorResult
+provenance_digest = SHA-256 preimage digest of the ProvenanceRecord below
+```
+
+| `ProvenanceRecord` field | Value |
+|---|---|
+| `producer` | `obdia-reference-slice` |
+| `producer_version` | `1` |
+| `source_digests` | Digest of the `PolicyDecision`, then digest of the `ConnectorRequest`, in this order |
+| `prior_link_digest` | `canonical_input_hash` of the `AuthorizationContext` |
+| `created_at` | Evaluation instant of the flow, equal to `EvidenceEnvelope.created_at` |
+
+The provenance digest is computed before connector invocation; its failure means zero connector calls. A result digest failure after invocation records `INDETERMINATE_OUTCOME` and returns no evidence.
+
+Digests produced before this amendment used a different construction and are not comparable. Vectors `CV-023` and `CV-024` contain computed values and are exercised by the regression suite.
 
 ## State Machine and Invariants
 
