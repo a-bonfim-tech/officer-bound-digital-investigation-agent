@@ -3,6 +3,7 @@ package referenceslice
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -134,8 +135,13 @@ type Engine struct {
 	Store *ReservationStore
 
 	auditIDs *AuditIDProducer
+	// evidenceFault is a test-only fault injection point; it is nil in normal use.
+	evidenceFault func(*EvidenceEnvelope)
 }
 
+// Execute evaluates private copies of the grant, delegation and capability.
+// Copying is not synchronized: callers must not modify these objects
+// concurrently with the start of Execute.
 func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	now := canonicalTime(e.Clock.Now())
 
@@ -199,6 +205,9 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	if in.Grant == nil || in.Delegation == nil || in.Capability == nil || in.Connector == nil {
 		return deny(ErrorAuthorizationDenied, "authorization material absent")
 	}
+	// Evaluate and record private copies. The caller and an in-process connector
+	// may hold these pointers; later changes must not reach policy or evidence (I-08).
+	in.Grant, in.Delegation, in.Capability = snapshotGrant(in.Grant), snapshotDelegation(in.Delegation), snapshotCapability(in.Capability)
 	if in.Context.EvaluatedAt != now {
 		return deny(ErrorStaleDecision, "stale authorization context")
 	}
@@ -292,6 +301,8 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	}
 	invoked = true
 	result := in.Connector.Invoke(in.Request)
+	// Detach the result from connector-owned memory before validating it.
+	result.ResultData = slices.Clone(result.ResultData)
 	if f := ValidateGovernedObject(&result); f != nil || result.RequestID != in.Request.RequestID || result.ConnectorID != in.Request.ConnectorID || result.OperationID != in.Request.OperationID {
 		return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "result rejected")
 	}
@@ -304,6 +315,9 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 	resultDigest := digestStrings(result.ResultData)
 	provenance := digestStrings([]NonEmptyASCII{NonEmptyASCII(policy.DecisionID), NonEmptyASCII(in.Request.OperationID)})
 	evidence := EvidenceEnvelope{SchemaVersion: SchemaVersion, ObjectType: ObjectTypeEvidenceEnvelope, EvidenceID: in.EvidenceID, OfficerID: in.Context.OfficerID, CaseID: in.Context.CaseID, AuthorizationGrantID: grant.AuthorizationGrantID, DelegationID: delegation.DelegationID, RequestID: in.Context.RequestID, PolicyDecisionID: policy.DecisionID, ConnectorID: in.Context.ConnectorID, OperationID: in.Request.OperationID, ResultDigest: resultDigest, CreatedAt: now, ProvenanceDigest: provenance}
+	if e.evidenceFault != nil {
+		e.evidenceFault(&evidence)
+	}
 	if f := ValidateGovernedObject(&evidence); f != nil {
 		// The connector already ran, so the outcome is recorded as
 		// INDETERMINATE_OUTCOME rather than DENIED; no evidence is returned.
@@ -322,6 +336,21 @@ func digestStrings(values []NonEmptyASCII) Digest {
 		h.Write([]byte{0})
 	}
 	return Digest(hex.EncodeToString(h.Sum(nil)))
+}
+func snapshotGrant(g *AuthorizationGrant) *AuthorizationGrant {
+	c := *g
+	c.Scopes = slices.Clone(g.Scopes)
+	return &c
+}
+func snapshotDelegation(d *ScopedDelegation) *ScopedDelegation {
+	c := *d
+	c.PermittedActions = slices.Clone(d.PermittedActions)
+	c.PermittedConnectors = slices.Clone(d.PermittedConnectors)
+	return &c
+}
+func snapshotCapability(k *ConnectorCapability) *ConnectorCapability {
+	c := *k
+	return &c
 }
 func denialAudit(in FlowInput, at Timestamp, code ErrorCode, id AuditEventID) AuditEvent {
 	event, _ := AuditEventTypeForError(code)
