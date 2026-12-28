@@ -8,6 +8,7 @@
 | Corrective decision date | `2026-08-12` |
 | Normative amendment | `2026-12-22` / `DEC-IMPL-007`: clarification of I-03 only; contract version and `schema_version` remain `2.0.0` |
 | Normative amendment | `2026-12-28` / `DEC-IMPL-008`: definition of `result_digest` and `provenance_digest`; contract version and `schema_version` remain `2.0.0` |
+| Normative amendment | `2026-12-28` / `DEC-IMPL-010`: handling of a connector-reported `FAILURE`; contract version and `schema_version` remain `2.0.0` |
 | Historical authority | `DEC-CONTRACT-001` / version `1.0.0` |
 | Accountable Human | André Luiz Vieira Bonfim |
 | Governed baseline | `b07048df9b811a74731b3af90f89356206b9f9ba` |
@@ -238,7 +239,7 @@ provenance_digest = SHA-256 preimage digest of the ProvenanceRecord below
 
 The provenance digest is computed before connector invocation; its failure means zero connector calls. A result digest failure after invocation records `INDETERMINATE_OUTCOME` and returns no evidence.
 
-Digests produced before this amendment used a different construction and are not comparable. Vectors `CV-023` and `CV-024` contain computed values and are exercised by the regression suite.
+Digests produced before this amendment used a different construction and are not comparable. Vectors `CV-023`, `CV-024` and `CV-025` contain computed values and are exercised by the regression suite.
 
 ## State Machine and Invariants
 
@@ -280,6 +281,12 @@ I-10 integrity bytes are deterministic
 I-11 replay-store failure is fail-closed
 I-12 INDETERMINATE never equals ALLOW
 ```
+
+### Connector-reported failure
+
+A well-formed `ConnectorResult` whose `status` is not `SUCCESS` is not a completed operation (I-02). After the structural, binding and authority-content checks it returns `DENY` with `MALFORMED_CONNECTOR_RESULT`, records `RESULT_REJECTED`, emits `CONNECTOR_RESULT_REJECTED` and releases no policy, connector result or evidence (`DEC-IMPL-010`, vector `CV-025`).
+
+Known limitation: the current closed vocabularies have no value for a reported failure. The audit trail therefore cannot distinguish it from a malformed or malicious result. `CONNECTOR_FAILED` remains unreached. A reported failure does not prove that the operation had no effect at the source.
 
 ## Golden Vectors and Negative Tests
 

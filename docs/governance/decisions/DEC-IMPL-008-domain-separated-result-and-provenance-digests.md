@@ -109,3 +109,15 @@ This section does not amend the ratified decision.
 - Implementation baseline: `3860b32268b00937fe399fe44cf9cc955f10f219`, after PROP-O2 (PR #63) and PROP-F2 (PR #67).
 - Criteria 5 and 6 cannot be reached with valid inputs, because every object is validated before hashing. They are demonstrated through an unexported, test-only field, `digestFault`, which is `nil` in normal use.
 - The golden vectors are `CV-023` and `CV-024`.
+
+## 12. Post-merge integration record
+
+This section does not amend the ratified decision.
+
+- Integrated pull request: #68, 2026-12-28T20:59:42Z
+- Authorized candidate: `771f6b240b84d79f30f70fae9b00d2671072206a`
+- Merge commit: `5f3782acc10933505f04540d1c2a7e7a76c00617`
+- Validated Git tree: `ece53acfae64b563c62310a2ea1c8e4ac8c993d1`
+- Merge authorization, including approval of `digestFault`: https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/pull/68#issuecomment-8164110780
+- Independent human review: not performed; waived in the merge authorization.
+- Official CI: pre-merge SUCCESS (52384024061); post-merge SUCCESS (52384436841).
