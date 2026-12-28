@@ -324,6 +324,10 @@ func (e *Engine) Execute(in FlowInput) FlowOutcome {
 			return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "authority-like connector result")
 		}
 	}
+	// A well-formed FAILURE result is not a completed operation (I-02).
+	if result.Status != ConnectorResultSuccess {
+		return afterInvocation(ReplayResultRejected, ErrorMalformedConnectorResult, "connector reported failure")
+	}
 	resultDigest, f := e.governedDigest(&result, ObjectTypeConnectorResult)
 	if f != nil {
 		return afterInvocation(ReplayIndeterminateOutcome, f.Code, f.Detail)
