@@ -173,7 +173,7 @@ Accountable Human decisions.
 | O3.1 — Replay state transition enforcement | DEC-IMPL-005 R2 | Integrated |
 | O1 — Distinct audit event identifiers | DEC-IMPL-006, Alternative B2 | Integrated — PR #60 |
 | O2 — Outcome after connector invocation | DEC-IMPL-007, Alternative A2 | Integrated — PR #63 |
-| F1 — Connector-reported failure, phase 1 | DEC-IMPL-010, Option D | Candidate implementation; integration pending |
+| F1 — Connector-reported failure, phase 1 | DEC-IMPL-010, Option D | Integrated — PR #70; phase 2 undecided |
 | F2 — Evidence cites the evaluated authorization | DEC-IMPL-009, Option A | Integrated — PR #67 |
 | O3.2 — Append-only replay lifecycle | PROP-O3 | Pending |
 | O4 — Domain-separated result and provenance digests | DEC-IMPL-008, Alternative A | Integrated — PR #68 |

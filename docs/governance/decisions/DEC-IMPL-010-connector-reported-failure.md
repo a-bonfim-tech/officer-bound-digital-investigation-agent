@@ -45,3 +45,15 @@ Revert the corrective merge and record the reopened finding.
 ## 7. Authority
 
 The Accountable Human ratified this decision in the tracking issue on 2026-12-28 (comment 8164208106). It authorizes the bounded synthetic implementation of phase 1 only. Phase 2, merge, production deployment and residual risk acceptance remain separate decisions.
+
+## 8. Post-merge integration record
+
+This section does not amend the ratified decision.
+
+- Integrated pull request: #70, 2026-12-28T21:06:37Z
+- Authorized candidate: `480ac2a7189b7850ac5e11aeb3a3b85cb0997f32`
+- Merge commit: `c03bc8fabd6b7effce307ecf56bf32ceb88a855e`
+- Validated Git tree: `5e68dae7c3ba22156b6b69bba6e6ff46d189d35c`
+- Merge authorization: https://github.com/a-bonfim-tech/officer-bound-digital-investigation-agent/pull/70#issuecomment-8164288639
+- Independent human review: not performed; waived in the merge authorization.
+- Official CI: pre-merge SUCCESS (52385204388); post-merge SUCCESS (52385644451).

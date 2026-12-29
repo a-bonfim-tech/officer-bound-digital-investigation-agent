@@ -10,7 +10,7 @@ integration within their explicitly defined scope. Proposal documents analyse op
 | [PROP-O2](PROP-O2-outcome-after-connector-invocation.md) | `DENY` reported after one connector call | I-03, error contract | A2 ratified under DEC-IMPL-007; integrated through PR #63 |
 | [PROP-O3](PROP-O3-append-only-replay-lifecycle.md) | Replay record updated in place | Storage and persistence | O3.1 integrated under DEC-IMPL-005 R2; O3.2 pending |
 | [PROP-O4](PROP-O4-domain-separated-result-and-provenance-digests.md) | Result/provenance digests not domain-separated | Canonicalization and integrity | A ratified under DEC-IMPL-008; integrated through PR #68 |
-| [PROP-F1](PROP-F1-connector-reported-failure.md) | Connector-reported failure processed as success | I-02, connector result | D phase 1 ratified under DEC-IMPL-010; integration pending; phase 2 undecided |
+| [PROP-F1](PROP-F1-connector-reported-failure.md) | Connector-reported failure processed as success | I-02, connector result | D phase 1 ratified under DEC-IMPL-010; integrated through PR #70; phase 2 undecided |
 | [PROP-F2](PROP-F2-authorization-snapshot.md) | Evidence can cite an authorization that was not evaluated | I-08, ALLOW binding | A ratified under DEC-IMPL-009; integrated through PR #67 |
 | [PROP-X1](PROP-X1-single-instant-time-evaluation.md) | Validity uses a second clock reading | Freshness and validity | Integrated under DEC-IMPL-004 |
 
